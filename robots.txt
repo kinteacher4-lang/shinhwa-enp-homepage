@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shinhwa-enp-homepage.vercel.app/sitemap.xml

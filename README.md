@@ -7,3 +7,12 @@
 - 이미지: `image/`
 
 `main` 브랜치에 push하면 Vercel이 자동으로 배포합니다.
+
+## 설정이 필요한 부분
+
+- **문의 폼 (EmailJS)**: `index.html`, `technology.html`, `contact.html` 및 `en/` 같은 파일의
+  `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` 값을 실제 값으로 바꾸면 폼에서 바로 메일이 발송됩니다.
+  값이 `YOUR_...` 그대로이면 방문자의 메일 앱이 열리고 문의 내용이 채워진 채로 `shinhwa9516@daum.net`에 보내도록 동작합니다.
+- **PR 센터 (Google Drive)**: `pr-center.html`, `en/pr-center.html`의 `GOOGLE_API_KEY`는 Google Cloud 콘솔에서
+  HTTP 리퍼러를 `shinhwa-enp-homepage.vercel.app/*`로 제한해 두는 것을 권장합니다.
+- 도메인을 바꾸면 각 HTML의 `og:url`/`og:image`, `robots.txt`, `sitemap.xml`의 주소도 함께 바꿔 주세요.
