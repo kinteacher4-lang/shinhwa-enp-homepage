@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Open Graph / 카카오톡·SNS 공유 썸네일 -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://shinhwa-enp.vercel.app/">
+    <meta property="og:url" content="https://shinhwa-enp-homepage.vercel.app/">
     <meta property="og:title" content="SHINHWA E&P - Total Engineering & Eco-Plant Solution Provider">
     <meta property="og:description" content="플랜트 엔지니어링 전문기업 신화이엔피 | Total Engineering & Eco-Plant Solution Provider">
-    <meta property="og:image" content="https://shinhwa-enp.vercel.app/image/B3.webp">
+    <meta property="og:image" content="https://shinhwa-enp-homepage.vercel.app/image/B3.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://shinhwa-enp.vercel.app/image/B3.webp">
+    <meta name="twitter:image" content="https://shinhwa-enp-homepage.vercel.app/image/B3.webp">
     <title>SHINHWA E&P - Total Engineering & Eco-Plant Solution Provider</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1898,7 +1898,25 @@
             const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';      // Replace after EmailJS setup
 
             // Initialize EmailJS
-            emailjs.init(EMAILJS_PUBLIC_KEY);
+            // EmailJS 키가 아직 설정되지 않았거나 스크립트를 불러오지 못한 경우,
+            // 방문자의 메일 앱을 열어 문의 내용을 채워 보내도록 대체합니다.
+            const EMAILJS_READY = typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY.indexOf('YOUR_') !== 0;
+            if (EMAILJS_READY) emailjs.init(EMAILJS_PUBLIC_KEY);
+
+            function sendInquiry(p) {
+                if (EMAILJS_READY) {
+                    return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, p, EMAILJS_PUBLIC_KEY);
+                }
+                const en = document.documentElement.lang === 'en';
+                const sel = document.getElementById('subject');
+                const type = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : p.subject;
+                const body = en
+                    ? 'Name/Company: ' + p.from_name + '\nEmail: ' + p.from_email + '\nPhone: ' + p.from_phone + '\nType: ' + type + '\n\n' + p.message
+                    : '이름/회사명: ' + p.from_name + '\n이메일: ' + p.from_email + '\n연락처: ' + p.from_phone + '\n문의 유형: ' + type + '\n\n' + p.message;
+                const title = (en ? '[Website Inquiry] ' : '[홈페이지 문의] ') + type;
+                window.location.href = 'mailto:' + p.to_email + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+                return Promise.resolve({ mailto: true });
+            }
 
             // Form validation helper
             function validateForm() {
@@ -1969,8 +1987,9 @@
                 };
 
                 // Send email via EmailJS
-                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY)
+                sendInquiry(templateParams)
                     .then(function(response) {
+                        if (response && response.mailto) return; // 메일 앱으로 전환됨
                         console.log('SUCCESS!', response.status, response.text);
 
                         // Show success message
