@@ -140,6 +140,8 @@
         .location-info-card .loc-name{font-weight:700;color:var(--navy);font-size:1.05rem;margin-bottom:4px;}
         .location-info-card .loc-address{color:var(--text-gray);font-size:0.95rem;}
         .location-info-card .loc-phone{color:var(--text-gray);font-size:0.95rem;display:flex;align-items:center;gap:6px;margin-top:4px;}
+        .location-info-card .loc-map-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--green);color:var(--white);padding:8px 18px;border-radius:50px;font-size:0.9rem;font-weight:600;text-decoration:none;transition:var(--transition);}
+        .location-info-card .loc-map-link:hover{background:var(--green-light);}
         .location-info-card .loc-phone i{color:var(--green);font-size:0.8rem;}
 
         /* FOOTER */
@@ -475,6 +477,7 @@
                     <div class="loc-name" id="locName">본사 (부산)</div>
                     <div class="loc-address" id="locAddress">부산광역시 동래구 아시아드대로 208번길 19</div>
                     <div class="loc-phone" id="locPhone"><i class="fas fa-phone"></i> 051) 311-9516</div>
+                    <a class="loc-map-link" id="locMapLink" href="https://map.naver.com/p/search/부산광역시 동래구 아시아드대로 208번길 19" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marked-alt"></i> 네이버 지도에서 보기</a>
                 </div>
             </div>
         </div>
@@ -548,8 +551,6 @@
 
         let loadedMaps = {};
 
-        // Detect mobile/tablet (touch device with narrow screen)
-        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
 
         /* ============================================
            MAP TAB SWITCHING
@@ -569,32 +570,26 @@
             // Fade out location info
             locationInfo.classList.remove('visible');
 
-            if (isMobile) {
-                // Mobile: show fallback card with link to open Naver Maps
-                container.querySelectorAll('iframe').forEach(iframe => iframe.classList.remove('active'));
-                document.getElementById('fallbackName').textContent = loc.name;
-                document.getElementById('fallbackAddress').textContent = loc.address;
-                document.getElementById('fallbackLink').href = loc.mapUrl;
-                fallback.classList.add('active');
-            } else {
-                // Desktop: embed iframe
-                fallback.classList.remove('active');
-                container.querySelectorAll('iframe').forEach(iframe => iframe.classList.remove('active'));
+            // 네이버 지도는 다른 사이트 안에 넣는 것(iframe)을 막아 두어서 지도가 '차단됨'으로 나옵니다.
+            // 그래서 지도는 키 없이 삽입되는 Google 지도로 보여주고, 네이버 지도는 아래 버튼으로 엽니다.
+            fallback.classList.remove('active');
+            container.querySelectorAll('iframe').forEach(iframe => iframe.classList.remove('active'));
 
-                if (!loadedMaps[locationKey]) {
-                    const iframe = document.createElement('iframe');
-                    iframe.src = loc.mapUrl;
-                    iframe.setAttribute('allowfullscreen', '');
-                    iframe.setAttribute('loading', 'lazy');
-                    iframe.dataset.location = locationKey;
-                    iframe.addEventListener('load', function() {
-                        this.classList.add('active');
-                    });
-                    container.appendChild(iframe);
-                    loadedMaps[locationKey] = iframe;
-                } else {
-                    loadedMaps[locationKey].classList.add('active');
-                }
+            if (!loadedMaps[locationKey]) {
+                const iframe = document.createElement('iframe');
+                iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(loc.mapUrl.split('/search/')[1]) + '&z=16&hl=ko&output=embed';
+                iframe.title = loc.name;
+                iframe.setAttribute('allowfullscreen', '');
+                iframe.setAttribute('loading', 'lazy');
+                iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+                iframe.dataset.location = locationKey;
+                iframe.addEventListener('load', function() {
+                    this.classList.add('active');
+                });
+                container.appendChild(iframe);
+                loadedMaps[locationKey] = iframe;
+            } else {
+                loadedMaps[locationKey].classList.add('active');
             }
 
             // Update location info with fade
@@ -602,6 +597,7 @@
                 document.getElementById('locName').textContent = loc.name;
                 document.getElementById('locAddress').textContent = loc.address;
                 document.getElementById('locPhone').innerHTML = '<i class="fas fa-phone"></i> ' + loc.phone;
+                document.getElementById('locMapLink').href = loc.mapUrl;
                 locationInfo.classList.add('visible');
             }, 200);
         }
