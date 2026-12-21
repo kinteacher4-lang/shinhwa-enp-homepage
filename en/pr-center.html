@@ -95,6 +95,7 @@
         .file-card:hover::before{opacity:1;}
         .file-preview{width:100%;height:180px;background:linear-gradient(135deg,rgba(27,42,74,0.04)0%,rgba(76,175,80,0.06)100%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
         .file-preview img{width:100%;height:100%;object-fit:cover;}
+        .file-preview img.file-logo{width:auto;height:110px;max-width:70%;object-fit:contain;}
         .file-icon{font-size:4rem;opacity:0.3;}
         .file-body{padding:20px;flex:1;display:flex;flex-direction:column;}
         .file-name{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
@@ -555,7 +556,9 @@
                 return `
                     <div class="file-card fade-in" style="--i:${index}">
                         <div class="file-preview" ${isImage ? `onclick="openLightbox('${file.thumbnailLink ? file.thumbnailLink.replace('=s220', '=s1920') : viewUrl}')"` : ''}>
-                            ${isImage && file.thumbnailLink
+                            ${file.category === 'Company Profile'
+                                ? `<img src="../image/logo.png" alt="SHINHWA E&P logo" class="file-logo" loading="lazy">`
+                                : isImage && file.thumbnailLink
                                 ? `<img src="${file.thumbnailLink.replace('=s220', '=s400')}" alt="${file.displayName}" loading="lazy">`
                                 : `<div class="file-icon">${getFileIcon(file.mimeType)}</div>`
                             }
