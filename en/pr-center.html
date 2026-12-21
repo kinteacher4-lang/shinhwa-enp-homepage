@@ -13,6 +13,8 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://shinhwa-enp-homepage.vercel.app/image/B3.webp">
+    <link rel="icon" type="image/png" href="../image/favicon-64.png">
+    <link rel="apple-touch-icon" href="../image/favicon-180.png">
     <title>PR Center | SHINHWA E&P</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +48,10 @@
         .nav-container{max-width:1400px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px;}
         .nav-logo{font-family:'Montserrat',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);text-decoration:none;letter-spacing:1px;}
         .nav-logo span{color:var(--green-light);}
+        .nav-logo{display:inline-flex;align-items:center;gap:10px;}
+        .nav-logo-mark{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex-shrink:0;}
+        .footer-logo-mark{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:5px;flex-shrink:0;}
+        @media (max-width:768px){.nav-logo-mark{width:34px;height:34px;padding:3px;}.footer-logo-mark{width:42px;height:42px;}}
         .nav-links{display:flex;list-style:none;gap:8px;}
         .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:500;padding:8px 20px;border-radius:6px;transition:var(--transition);position:relative;}
         .nav-links a:hover,.nav-links a.active{color:var(--green-light);}
@@ -268,7 +274,7 @@
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">SHINHWA <span>E&amp;P</span></a>
+            <a href="index.html" class="nav-logo"><img src="../image/logo.png" alt="SHINHWA E&amp;P logo" class="nav-logo-mark" width="40" height="40">SHINHWA <span>E&amp;P</span></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html#company">Company</a></li>
                 <li><a href="index.html#business">Business</a></li>
@@ -341,7 +347,7 @@
             <h2 class="footer-title fade-in">Contact Us</h2>
             <div class="footer-grid">
                 <div class="footer-hq fade-in-left">
-                    <div class="logo-text"><i class="fas fa-cog"></i> SHINHWA E&amp;P</div>
+                    <div class="logo-text"><img src="../image/logo.png" alt="" class="footer-logo-mark" width="52" height="52"> SHINHWA E&amp;P</div>
                     <h3>Headquarters (Busan, Korea)</h3>
                     <p>19, Asiad-daero 208beon-gil, Dongnae-gu, Busan, South Korea</p>
                     <div class="contact-info">
