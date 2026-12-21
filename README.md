@@ -16,3 +16,6 @@
 - **PR 센터 (Google Drive)**: `pr-center.html`, `en/pr-center.html`의 `GOOGLE_API_KEY`는 Google Cloud 콘솔에서
   HTTP 리퍼러를 `shinhwa-enp.com/*`, `www.shinhwa-enp.com/*`, `shinhwa-enp-homepage.vercel.app/*`로 제한해 두는 것을 권장합니다.
 - 도메인을 바꾸면 각 HTML의 `og:url`/`og:image`, `robots.txt`, `sitemap.xml`의 주소도 함께 바꿔 주세요.
+- **오시는 길 지도 (카카오 지도)**: `contact.html`, `en/contact.html`의 `KAKAO_MAP_KEY`에 카카오 JavaScript 키를 넣으면
+  카카오 지도로 표시됩니다. Kakao Developers의 플랫폼 > Web 사이트 도메인에 홈페이지 주소를 등록해야 합니다.
+  키가 비어 있거나 불러오지 못하면 Google 지도로 표시됩니다.
