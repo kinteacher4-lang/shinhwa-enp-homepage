@@ -95,6 +95,7 @@
         .file-card:hover::before{opacity:1;}
         .file-preview{width:100%;height:180px;background:linear-gradient(135deg,rgba(27,42,74,0.04)0%,rgba(76,175,80,0.06)100%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
         .file-preview img{width:100%;height:100%;object-fit:cover;}
+        .file-preview img.file-cover{object-fit:contain;padding:10px;}
         .file-preview img.file-logo{width:auto;height:110px;max-width:70%;object-fit:contain;}
         .file-icon{font-size:4rem;opacity:0.3;}
         .file-body{padding:20px;flex:1;display:flex;flex-direction:column;}
@@ -629,8 +630,8 @@
                         <div class="file-preview" ${isImage ? `onclick="openLightbox('${file.thumbnailLink ? file.thumbnailLink.replace('=s220', '=s1920') : viewUrl}')"` : ''}>
                             ${file.category === '회사소개서'
                                 ? `<img src="image/logo.png" alt="신화이엔피 로고" class="file-logo" loading="lazy">`
-                                : isImage && file.thumbnailLink
-                                ? `<img src="${file.thumbnailLink.replace('=s220', '=s400')}" alt="${file.displayName}" loading="lazy">`
+                                : file.thumbnailLink
+                                ? `<img src="${file.thumbnailLink.replace('=s220', '=s400')}" alt="${file.displayName}"${isImage ? '' : ' class="file-cover"'} loading="lazy">`
                                 : `<div class="file-icon">${getFileIcon(file.mimeType)}</div>`
                             }
                         </div>
