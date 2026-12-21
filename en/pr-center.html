@@ -322,11 +322,11 @@
         <div class="section-inner">
             <!-- Category Filter Tabs -->
             <div class="filter-tabs fade-in">
-                <button class="filter-tab active" data-category="all">All <span class="count" id="count-all">(0)</span></button>
-                <button class="filter-tab" data-category="Company Profile">Company Profile <span class="count" id="count-manual">(0)</span></button>
-                <button class="filter-tab" data-category="Project Photos">Project Photos <span class="count" id="count-photos">(0)</span></button>
-                <button class="filter-tab" data-category="Technical Docs">Technical Docs <span class="count" id="count-tech">(0)</span></button>
+                <button class="filter-tab active" data-category="Project Photos">Project Photos <span class="count" id="count-photos">(0)</span></button>
                 <button class="filter-tab" data-category="Catalog">Catalog <span class="count" id="count-catalog">(0)</span></button>
+                <button class="filter-tab" data-category="Company Profile">Company Profile <span class="count" id="count-manual">(0)</span></button>
+                <button class="filter-tab" data-category="Technical Docs">Technical Docs <span class="count" id="count-tech">(0)</span></button>
+                <button class="filter-tab" data-category="all">All <span class="count" id="count-all">(0)</span></button>
             </div>
 
             <!-- File Grid -->
@@ -384,7 +384,7 @@
         const GOOGLE_API_KEY = 'AIzaSyA8H_OGcM0ol1aN9DXm3KH_uB1QY8Wl2OQ';
 
         let allFiles = [];
-        let currentCategory = 'all';
+        let currentCategory = 'Project Photos';
 
         /* Mobile Toggle */
         const mobileToggle = document.getElementById('mobileToggle');
@@ -524,7 +524,7 @@
                     }));
 
                     updateCategoryCounts(allFiles);
-                    renderFiles(allFiles);
+                    renderFiles(currentCategory === 'all' ? allFiles : allFiles.filter(file => file.category === currentCategory));
                 } else {
                     container.innerHTML = '<div class="empty-state"><i class="fas fa-folder-open"></i><div>No files available.</div></div>';
                 }
