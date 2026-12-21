@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shinhwa-enp.com/sitemap.xml
+Sitemap: https://www.shinhwa-enp.com/sitemap.xml
