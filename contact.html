@@ -727,8 +727,34 @@
                 ? 'Name/Company: ' + p.from_name + '\nEmail: ' + p.from_email + '\nPhone: ' + p.from_phone + '\nType: ' + type + '\n\n' + p.message
                 : '이름/회사명: ' + p.from_name + '\n이메일: ' + p.from_email + '\n연락처: ' + p.from_phone + '\n문의 유형: ' + type + '\n\n' + p.message;
             const title = (en ? '[Website Inquiry] ' : '[홈페이지 문의] ') + type;
-            window.location.href = 'mailto:' + p.to_email + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-            return Promise.resolve({ mailto: true });
+            // FormSubmit(무료, 가입 불필요)으로 shinhwa9516@daum.net 에 바로 메일을 보냅니다.
+            // 처음 한 번은 FormSubmit이 이 주소로 '활성화(Activate)' 확인 메일을 보내며, 그 메일의 버튼을 눌러야 이후 문의가 전달됩니다.
+            // 전송에 실패하면 방문자의 메일 앱을 열어 직접 보내도록 대체합니다.
+            const data = {
+                _subject: title,
+                _template: 'table',
+                _replyto: p.from_email,
+                _captcha: 'false'
+            };
+            data[en ? 'Name/Company' : '이름/회사명'] = p.from_name;
+            data[en ? 'Email' : '이메일'] = p.from_email;
+            data[en ? 'Phone' : '연락처'] = p.from_phone;
+            data[en ? 'Inquiry Type' : '문의 유형'] = type;
+            data[en ? 'Message' : '문의 내용'] = p.message;
+            data[en ? 'Page' : '접수 페이지'] = window.location.href;
+            return fetch('https://formsubmit.co/ajax/' + p.to_email, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(function(res) { return res.json(); })
+              .then(function(res) {
+                if (String(res.success) !== 'true') throw new Error(res.message || 'FormSubmit error');
+                return res;
+              })
+              .catch(function() {
+                window.location.href = 'mailto:' + p.to_email + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+                return { mailto: true };
+              });
         }
 
         function validateForm() {
