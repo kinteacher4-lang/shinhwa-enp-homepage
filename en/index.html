@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Open Graph / Social Sharing Thumbnail -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shinhwa-enp.vercel.app/en/">
+    <meta property="og:title" content="Home | SHINHWA E&P">
+    <meta property="og:description" content="SHINHWA E&P | Total Engineering & Eco-Plant Solution Provider">
+    <meta property="og:image" content="https://shinhwa-enp.vercel.app/image/B3.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://shinhwa-enp.vercel.app/image/B3.webp">
+    <title>Home | SHINHWA E&P</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- EmailJS SDK for contact form email delivery -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        :root {
+            --navy: #1B2A4A;
+            --navy-dark: #0F1B33;
+            --green: #4CAF50;
+            --green-light: #66BB6A;
+            --bg-light: #E8EDF2;
+            --bg-lighter: #F0F4F8;
+            --white: #FFFFFF;
+            --text-dark: #1a1a2e;
+            --text-gray: #6B7B8D;
+            --gold: #C8A951;
+            --shadow-card: 0 4px 24px rgba(27,42,74,0.08);
+            --shadow-hover: 0 8px 40px rgba(27,42,74,0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.4s cubic-bezier(0.25,0.8,0.25,1);
+            
+            /* History Section Colors (Converted from Tailwind) */
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --blue-50: #eff6ff;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            --emerald-50: #ecfdf5;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --indigo-50: #eef2ff;
+            --indigo-600: #4f46e5;
+            --indigo-700: #4338ca;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;}
+        body{font-family:'Inter','Montserrat','Noto Sans KR',sans-serif;color:var(--text-dark);background:var(--bg-light);overflow-x:hidden;-webkit-font-smoothing:antialiased;width:100%;max-width:100vw;}
+
+        /* 파티클 캔버스 */
+        #particleCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; z-index: 5; pointer-events: none; }
+
+        /* LANG SWITCH */
+        .lang-switch{display:flex;align-items:center;gap:4px;margin-left:16px;padding-left:16px;border-left:1px solid rgba(255,255,255,0.15);}
+        .lang-btn{color:rgba(255,255,255,0.5);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:0.82rem;font-weight:600;letter-spacing:0.5px;padding:4px 8px;border-radius:4px;transition:all 0.3s ease;}
+        .lang-btn:hover{color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.08);}
+        .lang-btn.active{color:var(--green-light);}
+        .lang-divider{color:rgba(255,255,255,0.2);font-size:0.85rem;}
+
+        /* NAV */
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:var(--navy-dark);border-bottom:1px solid rgba(255,255,255,0.08);transition:var(--transition);}
+        .navbar.scrolled{background:rgba(15,27,51,0.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+        .nav-container{max-width:1400px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px;}
+        .nav-logo{font-family:'Montserrat',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);text-decoration:none;letter-spacing:1px;}
+        .nav-logo span{color:var(--green-light);}
+        .nav-links{display:flex;list-style:none;gap:8px;}
+        .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:0.95rem;font-weight:500;padding:8px 20px;border-radius:6px;transition:var(--transition);position:relative;}
+        .nav-links a:hover,.nav-links a.active{color:var(--green-light);}
+        .nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:24px;height:3px;background:var(--green);border-radius:2px;}
+        .mobile-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer;}
+
+        /* =============================================
+           HERO SECTION – Futuristic Premium Design
+           ============================================= */
+        .hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(160deg, #0a1628 0%, #132238 25%, #1a2d4a 50%, #0f1f35 75%, #0a1628 100%);}
+
+        .hero-slideshow{position:absolute;inset:0;z-index:1;}
+        .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease-in-out, transform 8s linear;filter:brightness(0.55) contrast(1.2) saturate(0.9);}
+        .hero-slide.active{opacity:1;transform:scale(1.06);}
+
+        .hero-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg, rgba(10,22,40,0.80) 0%, rgba(15,27,51,0.55) 50%, rgba(10,22,40,0.85) 100%);}
+
+        /* --- Light streak pseudo-elements behind text --- */
+        .hero-overlay::before{
+            content:'';position:absolute;top:35%;left:-10%;width:120%;height:180px;
+            background:linear-gradient(90deg, transparent 0%, rgba(76,175,80,0.06) 20%, rgba(200,169,81,0.08) 50%, rgba(76,175,80,0.06) 80%, transparent 100%);
+            transform:rotate(-4deg);z-index:0;
+            animation:heroStreak 6s ease-in-out infinite alternate;
+        }
+        .hero-overlay::after{
+            content:'';position:absolute;top:50%;left:-10%;width:120%;height:100px;
+            background:linear-gradient(90deg, transparent 0%, rgba(200,169,81,0.04) 30%, rgba(76,175,80,0.06) 70%, transparent 100%);
+            transform:rotate(2deg);z-index:0;
+            animation:heroStreak 8s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes heroStreak{
+            0%{opacity:0.4;transform:rotate(-4deg) translateX(-3%);}
+            100%{opacity:0.8;transform:rotate(-4deg) translateX(3%);}
+        }
+
+        /* --- Centered flex layout --- */
+        .hero-content{
+            position:relative;z-index:10;max-width:1200px;margin:0 auto;padding:0 60px;
+            width:100%;height:100%;
+            display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+        }
+
+        .hero-text-box{max-width:960px;width:100%;position:relative;}
+
+        /* --- Tagline label above title --- */
+        .hero-tagline{
+            display:inline-flex;align-items:center;gap:10px;
+            font-family:'Montserrat',sans-serif;font-size:0.85rem;font-weight:600;
+            letter-spacing:3px;text-transform:uppercase;
+            color:var(--green-light);margin-bottom:28px;
+            opacity:0;transform:translateY(30px);
+            animation:heroFadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+        }
+        .hero-tagline::before,.hero-tagline::after{
+            content:'';display:block;width:30px;height:1px;background:var(--green-light);opacity:0.5;
+        }
+
+        /* --- Title: typographic hierarchy with stagger --- */
+        .hero-title{
+            font-family:'Montserrat',sans-serif;line-height:1.08;letter-spacing:-1px;
+            margin-bottom:0;position:relative;
+        }
+        .hero-title .ht-line{
+            display:block;
+            opacity:0;transform:translateY(40px);filter:blur(8px);
+            animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) forwards;
+        }
+        .hero-title .ht-line-1{
+            font-size:clamp(1.2rem, 2.5vw, 2rem);font-weight:500;letter-spacing:4px;
+            color:rgba(255,255,255,0.7);text-transform:uppercase;
+            margin-bottom:8px;animation-delay:0.5s;
+        }
+        .hero-title .ht-line-2{
+            font-size:clamp(2.8rem, 6.5vw, 5.5rem);font-weight:900;
+            background:linear-gradient(100deg,#ffffff 0%,#f0f0f0 50%,rgba(76,175,80,0.4) 80%,rgba(200,169,81,0.3) 100%);
+            background-size:200% 100%;
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+            animation-delay:0.7s;
+            position:relative;
+        }
+        .hero-title .ht-line-2.ht-gradient-move{
+            animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.7s forwards, heroGradientShift 6s ease-in-out 2s infinite;
+        }
+        .hero-title .ht-line-3{
+            font-size:clamp(1.8rem, 4vw, 3.5rem);font-weight:800;letter-spacing:6px;
+            color:var(--gold);text-transform:uppercase;
+            margin-top:4px;animation-delay:0.9s;
+        }
+        /* Subtle glow on line-2 */
+        .hero-title .ht-line-2::after{
+            content:attr(data-text);position:absolute;inset:0;
+            background:linear-gradient(100deg,transparent 0%,transparent 50%,rgba(76,175,80,0.15) 80%,rgba(200,169,81,0.15) 100%);
+            background-size:200% 100%;
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+            filter:blur(18px);z-index:-1;
+            animation:heroGradientShift 6s ease-in-out 2s infinite;
+        }
+
+        @keyframes heroFadeUp{
+            to{opacity:1;transform:translateY(0);filter:blur(0);}
+        }
+        @keyframes heroGradientShift{
+            0%,100%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+        }
+
+        /* --- Glitch effect on title line-2 (subtle) --- */
+        .hero-title .ht-line-2{position:relative;}
+        .hero-title .ht-line-2::before{
+            content:attr(data-text);position:absolute;inset:0;
+            background:linear-gradient(100deg,#ffffff 0%,#f0f0f0 50%,rgba(76,175,80,0.4) 80%,rgba(200,169,81,0.3) 100%);
+            background-size:200% 100%;
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+            opacity:0;z-index:1;pointer-events:none;
+            animation:heroGlitch 8s ease-in-out 3s infinite;
+        }
+        @keyframes heroGlitch{
+            0%,92%,100%{opacity:0;transform:none;}
+            93%{opacity:0.8;transform:translateX(3px) skewX(-2deg);}
+            93.5%{opacity:0;transform:translateX(-3px) skewX(2deg);}
+            94%{opacity:0.6;transform:translateX(1px);}
+            94.5%,96%{opacity:0;transform:none;}
+            96.5%{opacity:0.7;transform:translateX(-2px) skewX(-1deg);}
+            97%{opacity:0;transform:none;}
+        }
+
+        /* Brand name glow in hero subtitle */
+        .hero-brand {
+            display: inline;
+            font-size: 1.35em;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow:
+                0 0 8px rgba(255,255,255,0.9),
+                0 0 20px rgba(255,255,255,0.5),
+                0 0 40px rgba(76,175,80,0.4),
+                0 0 60px rgba(76,175,80,0.2);
+            letter-spacing: 2px;
+            position: relative;
+            padding: 0 2px;
+            animation: heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) 1.4s forwards, brandPulse 3s ease-in-out 2.5s infinite;
+        }
+
+        @keyframes brandPulse {
+            0%, 100% {
+                text-shadow:
+                    0 0 8px rgba(255,255,255,0.9),
+                    0 0 20px rgba(255,255,255,0.5),
+                    0 0 40px rgba(76,175,80,0.4),
+                    0 0 60px rgba(76,175,80,0.2);
+            }
+            50% {
+                text-shadow:
+                    0 0 12px rgba(255,255,255,1),
+                    0 0 28px rgba(255,255,255,0.7),
+                    0 0 50px rgba(76,175,80,0.6),
+                    0 0 80px rgba(76,175,80,0.3),
+                    0 0 100px rgba(200,169,81,0.15);
+            }
+        }
+
+        /* --- Animated divider with scanning light beam --- */
+        .hero-divider{
+            width:100px;height:2px;margin:36px auto;position:relative;
+            background:rgba(255,255,255,0.08);border-radius:2px;
+            opacity:0;transform:scaleX(0);
+            animation:heroFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 1.1s forwards, heroDivExpand 0.8s cubic-bezier(0.16,1,0.3,1) 1.1s forwards;
+        }
+        .hero-divider::before{
+            content:'';position:absolute;top:-1px;left:0;width:40px;height:4px;border-radius:4px;
+            background:linear-gradient(90deg,transparent,var(--green),var(--gold),transparent);
+            box-shadow:0 0 12px rgba(76,175,80,0.6),0 0 30px rgba(76,175,80,0.2);
+            animation:heroDivScan 3s ease-in-out 2s infinite;
+        }
+        .hero-divider::after{
+            content:'';position:absolute;top:50%;left:0;width:6px;height:6px;border-radius:50%;
+            background:var(--green);box-shadow:0 0 8px var(--green);
+            transform:translateY(-50%);
+            animation:heroDivDotL 3s ease-in-out 2s infinite;
+        }
+        @keyframes heroDivExpand{to{transform:scaleX(1);}}
+        @keyframes heroDivScan{
+            0%,100%{left:0;opacity:0.3;}
+            50%{left:calc(100% - 40px);opacity:1;}
+        }
+        @keyframes heroDivDotL{
+            0%,100%{left:0;opacity:0.4;}
+            50%{left:calc(100% - 6px);opacity:1;}
+        }
+
+        /* --- Subtitle with typing cursor --- */
+        .hero-subtitle{
+            font-family:'Noto Sans KR',sans-serif;
+            font-size:clamp(1rem, 2vw, 1.3rem);font-weight:400;
+            line-height:1.8;letter-spacing:1.5px;
+            color:rgba(255,255,255,0.85);
+            opacity:0;transform:translateY(24px);filter:blur(6px);
+            animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) 1.4s forwards;
+        }
+        .hero-subtitle .hero-cursor{
+            display:inline-block;width:2px;height:1.1em;background:var(--green-light);
+            vertical-align:text-bottom;margin-left:4px;
+            animation:heroCursorBlink 0.8s step-end infinite;
+        }
+        @keyframes heroCursorBlink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+        /* --- CTA Buttons --- */
+        .hero-cta{
+            display:flex;gap:16px;margin-top:44px;justify-content:center;flex-wrap:wrap;
+            opacity:0;transform:translateY(24px);filter:blur(6px);
+            animation:heroFadeUp 1s cubic-bezier(0.16,1,0.3,1) 1.8s forwards;
+        }
+        .hero-cta-btn{
+            display:inline-flex;align-items:center;gap:8px;
+            padding:14px 36px;border-radius:50px;font-family:'Montserrat',sans-serif;
+            font-size:0.95rem;font-weight:600;text-decoration:none;
+            transition:all 0.35s cubic-bezier(0.25,0.8,0.25,1);cursor:pointer;border:none;
+        }
+        .hero-cta-btn.primary{
+            background:linear-gradient(135deg,var(--green),var(--green-light));color:#fff;
+            box-shadow:0 4px 20px rgba(76,175,80,0.3);
+        }
+        .hero-cta-btn.primary:hover{
+            transform:translateY(-3px);box-shadow:0 8px 30px rgba(76,175,80,0.45);
+        }
+        .hero-cta-btn.secondary{
+            background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.9);
+            border:1px solid rgba(255,255,255,0.2);backdrop-filter:blur(4px);
+        }
+        .hero-cta-btn.secondary:hover{
+            background:rgba(255,255,255,0.12);transform:translateY(-3px);
+            border-color:rgba(255,255,255,0.35);
+        }
+
+        /* --- Scroll indicator - Fixed position across all sections --- */
+        .hero-scroll{
+            position:fixed;
+            bottom:30px;
+            left:50%;
+            transform:translateX(-50%) translateZ(0);
+            z-index:999;
+            opacity:0;
+            animation:heroFadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 2.4s forwards, scrollBounce 2s ease-in-out 3s infinite;
+            transition:opacity 0.3s ease, visibility 0.3s ease;
+            cursor:pointer;
+            backdrop-filter:blur(4px);
+            -webkit-backdrop-filter:blur(4px);
+            background:rgba(0,0,0,0.15);
+            padding:12px 16px;
+            border-radius:30px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.2);
+            min-width:44px;
+            min-height:44px;
+            -webkit-tap-highlight-color:transparent;
+            touch-action:manipulation;
+        }
+        .hero-scroll.hidden{
+            opacity:0;
+            visibility:hidden;
+            pointer-events:none;
+        }
+        .hero-scroll.at-bottom .hero-scroll-inner{
+            transform:rotate(180deg);
+        }
+        .hero-scroll-inner{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:8px;
+            text-decoration:none;
+            color:rgba(255,255,255,0.85);
+            transition:color 0.3s, transform 0.3s ease;
+        }
+        .hero-scroll:hover .hero-scroll-inner{
+            color:rgba(255,255,255,1);
+        }
+        .hero-scroll-mouse{
+            width:24px;
+            height:38px;
+            border:2px solid currentColor;
+            border-radius:12px;
+            position:relative;
+        }
+        .hero-scroll-mouse::after{
+            content:'';
+            position:absolute;
+            top:7px;
+            left:50%;
+            transform:translateX(-50%);
+            width:3px;
+            height:7px;
+            border-radius:2px;
+            background:currentColor;
+            animation:heroScrollDot 1.8s ease-in-out infinite;
+        }
+        .hero-scroll-label{
+            font-family:'Montserrat',sans-serif;
+            font-size:0.65rem;
+            font-weight:500;
+            letter-spacing:2px;
+            text-transform:uppercase;
+        }
+
+        /* Bounce animation for scroll indicator */
+        @keyframes scrollBounce{
+            0%,100%{transform:translateX(-50%) translateY(0);}
+            50%{transform:translateX(-50%) translateY(-8px);}
+        }
+        @keyframes heroScrollDot{
+            0%{opacity:1;transform:translateX(-50%) translateY(0);}
+            100%{opacity:0;transform:translateX(-50%) translateY(12px);}
+        }
+
+        /* --- Accessibility: reduced motion --- */
+        @media(prefers-reduced-motion:reduce){
+            .hero-slide{transition:opacity 0.3s ease-in-out;}
+            .hero-tagline,.hero-title .ht-line,.hero-divider,.hero-subtitle,.hero-cta,.hero-scroll{
+                animation:none !important;opacity:1 !important;transform:none !important;filter:none !important;
+            }
+            .hero-divider::before,.hero-divider::after,.hero-title .ht-line-2::before,.hero-title .ht-line-2::after{animation:none !important;}
+            .hero-overlay::before,.hero-overlay::after{animation:none !important;}
+            .hero-brand{animation:none !important;}
+        }
+
+        /* =============================================
+           PERFORMANCE: GPU Promotion & Scroll Optimization
+           ============================================= */
+        /* Promote fixed/sticky elements to own compositor layer */
+        .navbar{will-change:background-color,box-shadow;transform:translateZ(0);}
+        .hero-scroll{will-change:transform,opacity;}
+
+        /* Section isolation: contain layout/paint to prevent cross-section repaints */
+        .section{contain:layout style paint;isolation:isolate;}
+
+        /* Momentum scrolling for any scrollable containers */
+        .modal-content{-webkit-overflow-scrolling:touch;}
+
+        /* Reduce mobile backdrop-filter cost */
+        @media(max-width:768px){
+            .navbar.scrolled{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+        }
+
+        /* 공통 섹션 */
+        .section{padding:64px 40px;position:relative;}
+        .section-inner{max-width:1400px;margin:0 auto;}
+        .section-title{font-family:'Montserrat',sans-serif;font-size:clamp(2rem, 3.5vw, 3rem);font-weight:800;color:var(--text-dark);margin-bottom:16px;word-break:keep-all;overflow-wrap:break-word;}
+        .section-subtitle{font-family:'Montserrat',sans-serif;font-size:1.1rem;color:var(--text-gray);font-weight:400;margin-bottom:36px;word-break:keep-all;overflow-wrap:break-word;}
+        .bg-light{background:var(--bg-light);}
+        .bg-lighter{background:var(--bg-lighter);}
+
+        /* [NEW] COMPANY GREETING STYLES (페이지 2 상단) */
+        .greeting-wrapper { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; margin-bottom: 80px; }
+        .greeting-image-box {
+            position: relative; width: 100%; height: 480px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card);
+        }
+        .greeting-image-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .greeting-image-box::before { content: ''; position: absolute; inset: 0; border: 1px solid rgba(0,0,0,0.1); pointer-events: none; z-index: 1; }
+
+        .greeting-content h3 { font-family:'Noto Sans KR','Montserrat',sans-serif; font-size: 1.85rem; font-weight: 800; color: var(--navy); line-height: 1.5; margin-bottom: 30px; border-bottom: 2px solid var(--green); padding-bottom: 18px; display: inline-block;}
+        .greeting-content .greeting-hello { font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 22px; line-height: 1.6; }
+        .greeting-content p { font-size: 1.1rem; line-height: 1.85; color: var(--text-dark); margin-bottom: 22px; word-break: keep-all; text-align: left; }
+        .greeting-signature { margin-top: 36px; text-align: right; font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+
+        /* [UPDATED] VALUE CARDS STYLES (페이지 2 하단) */
+        .smartest-title{font-family:'Montserrat',sans-serif;font-size:clamp(2rem, 4vw, 3.2rem);font-weight:800;color:var(--text-dark);margin-bottom:60px;line-height:1.3;text-align:center;}
+        .value-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:50px;}
+        
+        /* New Image-based Value Card Style */
+        .value-card {
+            position: relative;
+            min-height: 400px; /* Flexible height for better content adaptation */
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #000; /* Fallback */
+        }
+
+        .value-card-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1.000), filter 0.6s ease;
+            opacity: 0.6; /* Default dimmed state */
+            filter: grayscale(80%); /* Initially desaturated */
+            z-index: 1;
+        }
+
+        .value-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(15, 27, 51, 0.4), rgba(15, 27, 51, 0.9));
+            z-index: 2;
+            transition: opacity 0.5s ease;
+            opacity: 0.9;
+        }
+
+        .value-card-content {
+            position: relative;
+            z-index: 3;
+            padding: 40px;
+            color: var(--white);
+            transform: translateY(10px);
+            transition: transform 0.5s ease;
+        }
+
+        /* Hover Effects */
+        .value-card:hover {
+            transform: scale(1.03); /* Card scales up */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .value-card:hover .value-card-bg {
+            transform: scale(1.1); /* Image zooms in further */
+            opacity: 1; /* Becomes fully visible/clear */
+            filter: grayscale(0%); /* Full color */
+        }
+
+        .value-card:hover .value-card-overlay {
+            opacity: 0.5; /* Overlay lightens to show image better */
+        }
+
+        .value-card:hover .value-card-content {
+            transform: translateY(0);
+        }
+
+        .value-card h3 {
+            font-family:'Montserrat',sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            letter-spacing: -0.5px;
+        }
+
+        .value-card p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.6;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .tagline-box{background:var(--white);border:2px solid var(--gold);border-radius:var(--radius);padding:28px 50px;display:inline-block;text-align:center;width:100%;}
+        .tagline-box p{font-size:clamp(1.1rem, 2vw, 1.5rem);font-weight:700;color:var(--navy);}
+
+        /* [UPDATED] OVERVIEW GRID (Balanced 1:1 Layout) */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 5fr 5fr;
+            gap: 40px;
+            align-items: stretch;
+            margin-top: 40px;
+        }
+
+        .overview-table {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 40px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .overview-table h3 { font-size: 1.6rem; margin-bottom: 16px; font-weight: 800; color: var(--navy); }
+        .overview-row { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(27,42,74,0.06); align-items: center; }
+        .overview-label { font-weight: 800; color: var(--navy); font-size: 1.05rem; }
+        .overview-value { color: var(--text-gray); font-size: 1.05rem; line-height: 1.6; font-weight: 500; }
+
+        /* NETWORK MAP STYLES */
+        .network-map-container {
+            position: relative;
+            background: #f8fafc;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            min-height: 420px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .korea-map-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('../image/n1.webp');
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+        }
+
+        .map-title-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 5;
+            display: none;
+        }
+        .map-title-overlay h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        /* [UPDATED] HISTORY SECTION STYLES (Clean Minimal Design) */
+        /* Override section background for clean white/light gray */
+        .section.bg-lighter:has(.history-header) { background: #f9fafb; }
+
+        .history-header { text-align: center; margin-bottom: 60px; }
+        .history-title { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 900; color: #2d3748; margin-bottom: 20px; letter-spacing: -0.025em; }
+        .history-title span { color: #2d8a4e; }
+        .history-subtitle { font-size: 1.2rem; color: #64748b; font-weight: 400; line-height: 1.6; }
+        .history-divider { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 28px; }
+        .h-dot { width: 6px; height: 6px; border-radius: 50%; background-color: #2d8a4e; }
+        .h-line { width: 60px; height: 2px; background-color: #2d8a4e; }
+        .h-text { font-size: 0.9rem; font-weight: 600; color: #2d8a4e; letter-spacing: 0.05em; text-transform: uppercase; }
+
+        .history-container { background: #ffffff; max-width: 1024px; margin: 0 auto; }
+
+        /* Tabs */
+        .history-tabs { display: flex; border-bottom: 1px solid #e5e7eb; overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; background: transparent; margin-bottom: 50px; }
+        .history-tabs::-webkit-scrollbar { display: none; }
+        .history-tab-btn { flex: 1; padding: 16px 20px; background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.3s ease; text-align: center; min-width: 140px; color: #64748b; }
+        .history-tab-btn:hover { color: #2d8a4e; }
+        .tab-period { font-size: 0.8rem; opacity: 0.7; margin-bottom: 4px; display: block; font-weight: 500; }
+        .tab-name { font-size: 1rem; font-weight: 600; display: block; }
+
+        /* Tab Active States (Handled by JS classes) */
+        .tab-active-blue { border-color: #2d8a4e; color: #2d8a4e; font-weight: 700; }
+        .tab-active-emerald { border-color: #2d8a4e; color: #2d8a4e; font-weight: 700; }
+        .tab-active-indigo { border-color: #2d8a4e; color: #2d8a4e; font-weight: 700; }
+
+        /* Timeline View - Clean Minimal Design */
+        .timeline-view { padding: 0 40px 40px 40px; position: relative; background: transparent; }
+        .timeline-vertical-line { position: absolute; left: 46px; top: 0; bottom: 0; width: 2px; background: #e0e0e0; }
+        .timeline-content-area { display: flex; flex-direction: column; gap: 46px; }
+
+        .timeline-entry { display: flex; align-items: flex-start; gap: 24px; position: relative; padding: 12px 0; margin-left: 0; transition: background-color 0.3s ease; border-radius: 8px; }
+        .timeline-entry:hover { background-color: rgba(76,175,80,0.04); }
+
+        /* Simple clean dots - no icons, no boxes */
+        .timeline-icon-box { z-index: 2; flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; background-color: #4caf50; border: 3px solid #ffffff; box-shadow: 0 0 0 1px #e0e0e0; transition: transform 0.3s ease; display: flex; align-items: center; justify-content: center; font-size: 0; color: transparent; }
+        .timeline-entry:hover .timeline-icon-box { transform: scale(1.2); }
+
+        /* Remove all boxes and backgrounds from text area */
+        .timeline-text-box { flex-grow: 1; padding: 0; margin: 0; border: none; background: transparent; box-shadow: none; }
+        .timeline-entry:hover .timeline-text-box { box-shadow: none; border: none; transform: none; }
+
+        /* Clean text styling - no background boxes */
+        .timeline-date { display: block; font-size: 1.4rem; font-weight: 700; color: #2d8a4e; margin-bottom: 8px; letter-spacing: -0.01em; background: transparent; padding: 0; border-radius: 0; box-shadow: none; }
+        .timeline-desc { color: #333333; font-weight: 400; line-height: 1.8; font-size: 1.05rem; word-break: keep-all; margin: 0; padding: 0; }
+        
+        /* Colors for Items */
+        .bg-blue-50 { background-color: var(--blue-50); }
+        .bg-emerald-50 { background-color: var(--emerald-50); }
+        .bg-indigo-50 { background-color: var(--indigo-50); }
+        .bg-blue-600 { background-color: var(--blue-600); }
+        .bg-emerald-600 { background-color: var(--emerald-600); }
+        .bg-indigo-600 { background-color: var(--indigo-600); }
+        .text-blue-600 { color: var(--blue-600); }
+        .text-emerald-600 { color: var(--emerald-600); }
+        .text-indigo-600 { color: var(--indigo-600); }
+
+        .history-footer { background: #f9fafb; padding: 20px 24px; border-top: 1px solid #e5e7eb; font-size: 0.75rem; color: #64748b; display: flex; justify-content: space-between; align-items: center; }
+        .footer-icons { display: flex; gap: 16px; }
+        .footer-icon-item { display: flex; align-items: center; gap: 4px; font-weight: 500; }
+
+        /* Analyst Grid - Clean Minimal Style */
+        .analyst-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1024px; margin: 56px auto 0; }
+        .analyst-card { background: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #e5e7eb; transition: all 0.3s ease; }
+        .analyst-card:hover { border-color: #2d8a4e; transform: translateY(-2px); }
+        .analyst-title { font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; font-size: 1.05rem; color: #2d3748; }
+        .analyst-title svg { width: 16px; height: 16px; margin-right: 8px; }
+        .analyst-desc { font-size: 0.95rem; color: #64748b; line-height: 1.7; }
+        
+        .text-blue-700 { color: var(--blue-700); }
+        .text-emerald-700 { color: var(--emerald-700); }
+        .text-indigo-700 { color: var(--indigo-700); }
+
+        /* ORG CHART & ETC */
+        .org-chart{display:flex;flex-direction:column;align-items:center;margin-top:50px;}
+        .org-level{display:flex;justify-content:center;gap:60px;}
+        .org-box{background:var(--white);border:2px solid var(--navy);border-radius:var(--radius-sm);padding:16px 32px;text-align:center;min-width:180px;transition:var(--transition);}
+        .org-box:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+        .org-box.ceo{background:var(--navy);color:var(--white);font-size:1.1rem;font-weight:700;padding:20px 50px;}
+        .org-connector{width:3px;height:40px;background:var(--navy);margin:0 auto;}
+        .org-box h4{font-size:1rem;font-weight:700;color:var(--navy);}
+        .org-box .sub{font-size:0.8rem;color:var(--text-gray);}
+        .org-teams{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%;max-width:1000px;}
+        .org-team-card{background:var(--white);border:2px solid var(--navy);border-radius:var(--radius-sm);padding:20px;text-align:center;transition:var(--transition);}
+        .org-team-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+        .org-team-card i{font-size:1.5rem;color:var(--navy);margin-bottom:8px;display:block;}
+        .org-team-card h4{font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:2px;}
+        .org-team-card .sub{font-size:0.8rem;color:var(--text-gray);}
+        .expertise-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;width:100%;}
+        .expertise-card{background:var(--navy);border-radius:var(--radius-sm);padding:28px;color:var(--white);}
+        .expertise-card h4{font-size:1rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+        .expertise-card h4 i{color:var(--green-light);}
+        .expertise-card ul{list-style:none;font-size:0.85rem;line-height:1.8;color:rgba(255,255,255,0.8);}
+        .expertise-card ul li::before{content:'•';color:var(--green-light);margin-right:8px;}
+
+        /* BUSINESS CARDS */
+        .business-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px;}
+        .business-card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:420px;cursor:pointer;display:flex;flex-direction:column;}
+        .business-card-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 0.6s ease;}
+        .business-card:hover .business-card-bg{transform:scale(1.05);}
+        .business-card-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,27,51,0.9)0%,rgba(27,42,74,0.75)100%);transition:var(--transition);}
+        .business-card-content{position:relative;z-index:2;padding:40px 35px;height:100%;display:flex;flex-direction:column;justify-content:flex-start;}
+        .business-card-content > div{display:flex;flex-direction:column;flex:1;}
+        .business-card h3{font-family:'Montserrat',sans-serif;font-size:2.5rem;font-weight:800;color:var(--white);margin-bottom:20px;line-height:1.4;min-height:7rem;text-shadow:0 2px 12px rgba(0,0,0,0.5);word-break:keep-all;overflow-wrap:break-word;display:flex;align-items:flex-end;}
+        .business-card ul{list-style:none;font-size:1.27rem;color:rgba(255,255,255,0.95);line-height:1.8;font-weight:500;margin:0;padding:0;min-height:11rem;}
+        .business-card ul li{word-break:keep-all;overflow-wrap:break-word;margin-bottom:8px;}
+        .business-card ul li:last-child{margin-bottom:0;}
+        .business-card ul li::before{content:'•';color:var(--green-light);margin-right:8px;}
+
+        /* DETAIL GRIDS */
+        .eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;align-items:stretch;}
+        .eco-card{display:flex;align-items:stretch;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);transition:var(--transition);}
+        .eco-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+        .eco-card-img{flex:0 0 45%;background-size:cover;background-position:center;min-height:220px;}
+        .eco-card-text{flex:1;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;}
+        .eco-card-text h4{font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;text-align:center;}
+        .eco-card-text p{font-size:0.95rem;color:var(--text-gray);line-height:1.7;font-weight:400;word-break:normal;overflow-wrap:break-word;overflow:visible;text-align:left;}
+
+        .air-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch;}
+        .air-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);transition:var(--transition);display:flex;flex-direction:column;}
+        .air-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+        .air-card-header{padding:16px 20px;display:flex;align-items:center;justify-content:center;min-height:66px;}
+        .air-card-header h4{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.5;word-break:keep-all;overflow-wrap:break-word;text-align:center;}
+        .air-card-img{height:200px;background-size:cover;background-position:center;flex-shrink:0;}
+        .air-card-desc{padding:16px 20px;font-size:0.93rem;color:var(--text-gray);line-height:1.7;font-weight:400;word-break:normal;overflow-wrap:break-word;text-align:left;flex:1;}
+
+        .process-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+        .process-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);text-align:center;transition:var(--transition);position:relative;}
+        .process-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+        .process-card-img{height:180px;background-size:cover;background-position:center;}
+        .process-card-text{padding:24px;display:flex;flex-direction:column;}
+        .process-card h4{font-family:'Montserrat',sans-serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.4;min-height:2.8em;display:flex;align-items:center;justify-content:center;word-break:keep-all;overflow-wrap:break-word;}
+        .process-card p{font-size:0.95rem;color:var(--text-gray);line-height:1.7;font-weight:400;word-break:keep-all;overflow-wrap:break-word;}
+        .process-arrow{position:absolute;top:50%;right:-20px;transform:translateY(-50%);color:var(--green);font-size:1.8rem;z-index:2;}
+
+        /* ETC */
+        .patents-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+        .patent-card{background:var(--white);border:2px solid var(--navy);border-radius:var(--radius);padding:40px 30px;text-align:center;transition:var(--transition);position:relative;overflow:hidden;}
+        .patent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--navy));}
+        .patent-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--green);}
+        .patent-icon{width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,rgba(76,175,80,0.08)0%,rgba(27,42,74,0.06)100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--navy);}
+        .patent-card .patent-no{font-family:'Montserrat',sans-serif;font-size:0.8rem;color:var(--text-gray);margin-bottom:6px;}
+        .patent-card h4{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+        .patent-card .patent-en{font-size:0.78rem;color:var(--text-gray);}
+
+        .license-list{display:flex;flex-direction:column;gap:20px;max-width:900px;}
+        .license-item{display:flex;align-items:center;gap:20px;background:var(--white);border-radius:var(--radius);padding:24px 30px;box-shadow:var(--shadow-card);transition:var(--transition);}
+        .license-item:hover{transform:translateX(8px);box-shadow:var(--shadow-hover);}
+        .license-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;background:rgba(76,175,80,0.1);color:var(--green);}
+        .license-item h4{font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+        .license-item p{font-size:0.88rem;color:var(--text-gray);}
+
+        .equip-section{background:var(--white);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow-card);margin-bottom:30px;}
+        .equip-section-title{font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);background:var(--navy);display:inline-flex;align-items:center;gap:10px;padding:10px 24px;border-radius:8px;margin-bottom:30px;}
+        .equip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;}
+        .equip-item{text-align:center;padding:16px;}
+        .equip-item i{font-size:2.5rem;color:var(--navy);margin-bottom:10px;display:block;}
+        .equip-item .count{font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:800;color:var(--navy);}
+        .equip-item .spec{font-size:0.8rem;color:var(--text-gray);}
+
+        .cta-section{position:relative;padding:60px 40px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+        .cta-bg{position:absolute;inset:0;background:linear-gradient(135deg, #0F1B33 0%, #1B2A4A 40%, #243554 60%, #0F1B33 100%);}
+        .cta-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);background-size:50px 50px;}
+        .cta-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%, rgba(76,175,80,0.1) 0%, transparent 50%),radial-gradient(circle at 70% 60%, rgba(76,175,80,0.06) 0%, transparent 40%);}
+        .cta-content{position:relative;z-index:2;max-width:800px;padding:0 40px;}
+        .cta-content h2{font-size:clamp(1.8rem, 3.5vw, 2.8rem);font-weight:800;color:var(--white);margin-bottom:16px;line-height:1.3;}
+        .cta-content p{font-size:clamp(1rem, 2vw, 1.2rem);color:rgba(255,255,255,0.85);margin-bottom:32px;font-weight:500;}
+        .cta-buttons{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;}
+        .cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--white);padding:16px 40px;border-radius:50px;font-size:1.05rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:var(--transition);}
+        .cta-btn:hover{background:var(--green-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(76,175,80,0.3);}
+        .cta-btn-secondary{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white);padding:16px 40px;border-radius:50px;font-size:1.05rem;font-weight:600;text-decoration:none;border:2px solid var(--white);transition:var(--transition);}
+        .cta-btn-secondary:hover{background:var(--white);color:var(--navy);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,0.2);}
+
+        /* Contact Modal */
+        .contact-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:1000;align-items:center;justify-content:center;animation:fadeIn 0.3s ease;}
+        .contact-modal.active{display:flex;}
+        .modal-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);}
+        .modal-content{position:relative;background:var(--white);border-radius:16px;padding:40px;max-width:500px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,0.3);z-index:1001;animation:scaleUp 0.3s ease;}
+        .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+        .modal-header h2{font-size:1.8rem;font-weight:800;color:var(--navy);margin:0;}
+        .modal-close{background:none;border:none;font-size:1.8rem;color:var(--text-gray);cursor:pointer;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:var(--transition);}
+        .modal-close:hover{background:rgba(0,0,0,0.05);color:var(--navy);}
+        .contact-form{display:flex;flex-direction:column;gap:20px;}
+        .form-group{display:flex;flex-direction:column;gap:8px;}
+        .form-group label{font-size:0.95rem;font-weight:600;color:var(--navy);}
+        .form-group input,.form-group textarea,.form-group select{padding:12px 16px;border:2px solid rgba(27,42,74,0.15);border-radius:8px;font-size:1rem;font-family:inherit;transition:var(--transition);}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(76,175,80,0.1);}
+        .form-group textarea{resize:vertical;min-height:120px;}
+        .form-submit{background:var(--green);color:var(--white);padding:14px 32px;border:none;border-radius:50px;font-size:1.05rem;font-weight:600;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:8px;}
+        .form-submit:hover{background:var(--green-light);transform:translateY(-2px);box-shadow:0 4px 12px rgba(76,175,80,0.3);}
+        .form-submit:disabled{background:var(--text-gray);cursor:not-allowed;transform:none;}
+        @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+        @keyframes scaleUp{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+        .footer{background:var(--navy-dark);color:var(--white);padding:80px 40px 40px;}
+        .footer-inner{max-width:1400px;margin:0 auto;}
+        .footer-title{font-family:'Montserrat',sans-serif;font-size:2.4rem;font-weight:800;text-align:center;margin-bottom:60px;}
+        .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:50px;}
+        .footer-hq .logo-text{font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:30px;display:flex;align-items:center;gap:12px;}
+        .footer-hq .logo-text i{color:var(--green-light);}
+        .footer-hq h3{font-size:1.3rem;font-weight:700;margin-bottom:16px;}
+        .footer-hq p{font-size:0.95rem;color:rgba(255,255,255,0.7);line-height:1.8;}
+        .footer-hq .contact-info{margin-top:16px;}
+        .footer-hq .contact-info span{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.95rem;margin-bottom:6px;}
+        .footer-hq .contact-info i{color:var(--green-light);width:18px;}
+        .footer-factories h3{font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:24px;}
+        .factory-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08);}
+        .factory-item:last-child{border-bottom:none;}
+        .factory-pin{width:32px;height:32px;background:rgba(76,175,80,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+        .factory-pin i{color:var(--green-light);font-size:0.85rem;}
+        .factory-item strong{display:block;font-size:1rem;margin-bottom:4px;}
+        .factory-item span{font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.6;}
+        .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;text-align:center;font-size:0.85rem;color:rgba(255,255,255,0.4);}
+        .footer-social-wrap{margin-top:20px;}
+        .footer-social-label{font-size:0.75rem;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;font-family:'Montserrat',sans-serif;font-weight:600;}
+        .footer-social{display:flex;align-items:center;gap:20px;}
+        .footer-social a{font-size:28px;transition:transform 0.3s ease,filter 0.3s ease;text-decoration:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;}
+        .footer-social a:hover{transform:scale(1.2) translateY(-3px);}
+        .footer-social .social-youtube{color:#FF0000;}
+        .footer-social .social-youtube:hover{filter:drop-shadow(0 0 8px rgba(255,0,0,0.6));}
+        .footer-social .social-naver img{width:28px;height:28px;transition:transform 0.3s ease,filter 0.3s ease;}
+        .footer-social .social-naver:hover img{filter:drop-shadow(0 0 8px rgba(3,199,90,0.6));}
+        .footer-social .social-instagram{color:#E4405F;}
+        .footer-social .social-instagram:hover{filter:drop-shadow(0 0 8px rgba(228,64,95,0.6));}
+        .footer-social .social-x{color:#FFFFFF;}
+        .footer-social .social-x:hover{filter:drop-shadow(0 0 8px rgba(255,255,255,0.6));}
+
+        .fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease;}
+        .fade-in.visible{opacity:1;transform:translateY(0);}
+        .fade-in-left{opacity:0;transform:translateX(-40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+        .fade-in-left.visible{opacity:1;transform:translateX(0);}
+        .fade-in-right{opacity:0;transform:translateX(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+        .fade-in-right.visible{opacity:1;transform:translateX(0);}
+
+        @media(max-width:1024px){
+            .greeting-wrapper{grid-template-columns:1fr; gap:30px;}
+            .greeting-image-box{height:350px;}
+            .overview-grid,.business-grid,.eco-grid{grid-template-columns:1fr;}
+            .air-grid{grid-template-columns:repeat(2,1fr);}
+            .process-flow{grid-template-columns:repeat(2,1fr);}
+            .process-arrow{display:none;}
+            .org-teams,.expertise-cards{grid-template-columns:repeat(2,1fr);}
+            .patents-grid{grid-template-columns:repeat(2,1fr);}
+            .hero-content{padding:0 40px;}
+            .hero-title .ht-line-2{font-size:clamp(2.4rem, 5.5vw, 4.5rem);}
+            .hero-title .ht-line-3{font-size:clamp(1.5rem, 3.2vw, 2.8rem);}
+
+            /* History Responsive */
+            .history-header { margin-bottom: 40px; }
+            .history-title { font-size: clamp(1.8rem, 5vw, 2.4rem); margin-bottom: 16px; }
+            .history-subtitle { font-size: 1.1rem; }
+            .history-divider { margin-top: 20px; }
+            .h-line { width: 40px; }
+            .h-text { font-size: 0.85rem; }
+            .history-tabs { border-bottom-width: 1px; margin-bottom: 40px; }
+            .history-tab-btn { padding: 14px 16px; min-width: 120px; }
+            .tab-period { font-size: 0.75rem; }
+            .tab-name { font-size: 0.95rem; }
+            .timeline-view { padding: 0 24px 30px 24px; }
+            .timeline-vertical-line { left: 30px; top: 0; bottom: 0; width: 2px; }
+            .timeline-content-area { gap: 36px; }
+            .timeline-entry { gap: 20px; padding: 10px 0; }
+            .timeline-icon-box { width: 12px; height: 12px; border-width: 3px; }
+            .timeline-text-box { padding: 0; }
+            .timeline-date { font-size: 1.2rem; margin-bottom: 6px; }
+            .timeline-desc { font-size: 0.95rem; line-height: 1.75; }
+            .analyst-grid { grid-template-columns: 1fr; }
+            .timeline-entry { gap: 20px; }
+            .timeline-icon-box { width: 40px; height: 40px; border-radius: 12px; }
+            .timeline-icon-box svg { width: 20px; height: 20px; }
+            .timeline-text-box { padding: 16px; }
+        }
+        @media(max-width:900px){
+            .org-level{gap:30px;}
+        }
+        @media(max-width:768px){
+            /* Navigation */
+            .nav-container{padding:0 16px;height:60px;}
+            .nav-links{display:none;}
+            .nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--navy-dark);padding:24px 20px;gap:2px;box-shadow:0 8px 20px rgba(0,0,0,0.3);z-index:1000;}
+            .mobile-toggle{display:block;}
+            .mobile-toggle i{transition:transform 0.3s ease;}
+            .mobile-toggle .fa-times{transform:rotate(90deg);}
+            .nav-links.open a{display:block;padding:14px 20px;font-size:1.05rem;font-weight:500;color:rgba(255,255,255,0.85);border-radius:8px;transition:background 0.2s ease,color 0.2s ease;min-height:48px;line-height:1.4;display:flex;align-items:center;}
+            .nav-links.open a:hover,.nav-links.open a:active{background:rgba(76,175,80,0.12);color:#66BB6A;}
+            .nav-links.open a.active{background:rgba(76,175,80,0.15);color:#66BB6A;font-weight:600;}
+            .nav-links.open a.active::after{display:none;}
+
+            /* Sections — 모바일에서 contain 제거: fade-in transform과 충돌하여 스크롤 걸림 유발 */
+            .section{padding:48px 20px;overflow-x:hidden;contain:none;isolation:auto;}
+            .section-inner{max-width:100%;overflow-x:hidden;}
+
+            /* 모바일 fade-in: transform 이동 제거 → opacity만 사용하여 스크롤 걸림 방지 */
+            /* 원본: transform:translateY(30px) / translateX(-40px) / translateX(40px) */
+            .fade-in{transform:none;transition:opacity 0.5s ease;}
+            .fade-in.visible{transform:none;}
+            .fade-in-left{transform:none;transition:opacity 0.5s ease;}
+            .fade-in-left.visible{transform:none;}
+            .fade-in-right{transform:none;transition:opacity 0.5s ease;}
+            .fade-in-right.visible{transform:none;}
+
+            /* Hero */
+            .hero-content{padding:0 20px;}
+            .hero-text-box{max-width:100%;}
+            .hero-tagline{font-size:0.72rem;letter-spacing:2px;margin-bottom:20px;}
+            .hero-title .ht-line-1{font-size:clamp(0.85rem, 3vw, 1.3rem);letter-spacing:2px;margin-bottom:4px;}
+            .hero-title .ht-line-2{font-size:clamp(2rem, 8vw, 3.2rem);}
+            .hero-title .ht-line-3{font-size:clamp(1.3rem, 5vw, 2rem);letter-spacing:3px;}
+            .hero-divider{width:60px;margin:24px auto;}
+            .hero-subtitle{font-size:clamp(0.9rem, 3.5vw, 1.1rem);letter-spacing:0.5px;line-height:1.7;}
+            .hero-brand{font-size:1.2em;letter-spacing:1px;}
+            .hero-cta{gap:12px;margin-top:32px;}
+            .hero-cta-btn{padding:12px 28px;font-size:0.88rem;}
+            .hero-title .ht-line-2::before{display:none;}
+
+            /* Greeting */
+            .greeting-content h3{font-size:1.3rem;}
+            .greeting-content .greeting-hello{font-size:1.1rem;}
+            .greeting-content p{font-size:1rem;}
+            .greeting-signature{font-size:0.9rem;margin-top:20px;}
+
+            /* Value Cards */
+            .value-cards{grid-template-columns:1fr;}
+            .value-card{height:300px;}
+            .value-card h3{font-size:1.6rem;}
+            .value-card p{font-size:1rem;}
+            .value-card-content{padding:24px;}
+            .value-cards-wrapper{margin-top:40px !important;}
+
+            /* Tagline Box */
+            .tagline-box{padding:20px 24px;}
+
+            /* Overview */
+            .overview-table{padding:24px 20px;}
+            .overview-table h3{font-size:1.3rem;}
+            .overview-label,.overview-value{font-size:0.95rem;}
+            .overview-row{grid-template-columns:110px 1fr;gap:12px;padding:14px 0;}
+
+            /* Network Map */
+            .network-map-container{min-height:320px;}
+            .korea-map-bg{background-size:contain;background-position:center;}
+            .map-label-card{display:none;}
+            .map-location:hover .map-label-card{display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;z-index:100;box-shadow:0 0 1000px rgba(0,0,0,0.5);}
+
+            /* Business Cards */
+            .business-card{min-height:380px;}
+            .business-card h3{font-size:1.88rem;min-height:6rem;}
+            .business-card ul{font-size:1.12rem;line-height:1.75;min-height:10rem;}
+            .business-card-content{padding:32px 24px;}
+
+            /* Air Grid — single column */
+            .air-grid{grid-template-columns:1fr;}
+            .air-card-img{height:160px;}
+            .air-card-header h4{font-size:1.06rem;}
+            .air-card-desc{font-size:0.9rem;}
+
+            /* Process Flow — single column */
+            .process-flow{grid-template-columns:1fr;}
+            .process-card-img{height:140px;}
+            .process-card h4{font-size:1.13rem;min-height:auto;}
+            .process-card p{font-size:0.9rem;}
+
+            /* Org Chart */
+            .org-box.ceo{padding:16px 24px;}
+            .expertise-card{padding:20px;}
+
+            /* Patents */
+            .patent-card{padding:24px 16px;}
+            .patent-icon{width:60px;height:60px;font-size:1.5rem;}
+
+            /* Eco Cards */
+            .eco-card{flex-direction:column;}
+            .eco-card-img{flex:0 0 180px;min-height:180px;}
+            .eco-card-text{padding:22px;}
+            .eco-card-text h4{font-size:1.2rem;}
+            .eco-card-text p{font-size:0.94rem;line-height:1.75;}
+
+            /* License Items */
+            .license-item{padding:16px;transition:var(--transition);}
+            .license-item:hover{transform:translateY(-2px);}
+
+            /* Equipment */
+            .equip-section{padding:20px;}
+
+            /* CTA Section */
+            .cta-section{height:auto;min-height:300px;padding:60px 20px;}
+            .cta-content{padding:0 16px;}
+            .cta-btn,.cta-btn-secondary{padding:14px 28px;}
+
+            /* Scroll indicator - mobile safe area */
+            .hero-scroll{
+                bottom:calc(20px + env(safe-area-inset-bottom));
+            }
+
+            /* Footer */
+            .footer{padding:50px 20px 30px;}
+            .footer-title{font-size:1.6rem;}
+            .footer-grid{grid-template-columns:1fr;gap:40px;}
+            .footer-hq .logo-text{font-size:1.3rem;}
+
+        }
+
+        /* ========== Small Phones (≤480px) ========== */
+        @media(max-width:480px){
+            /* Navigation */
+            .nav-logo{font-size:1.2rem;}
+
+            /* Sections */
+            .section{padding:36px 16px;}
+
+            /* Scroll indicator - smaller on small mobile */
+            .hero-scroll{
+                bottom:20px;
+                transform:translateX(-50%) scale(0.75);
+                padding:8px 12px;
+            }
+            .hero-scroll-mouse{
+                width:20px;
+                height:32px;
+            }
+            .hero-scroll-label{
+                font-size:0.6rem;
+            }
+            @keyframes scrollBounce{
+                0%,100%{transform:translateX(-50%) scale(0.75) translateY(0);}
+                50%{transform:translateX(-50%) scale(0.75) translateY(-6px);}
+            }
+
+            /* Hero */
+            .hero{min-height:100vh;min-height:100dvh;}
+            .hero-brand{font-size:1.15em;letter-spacing:0.5px;}
+            .hero-scroll{
+                bottom:calc(16px + env(safe-area-inset-bottom));
+                transform:translateX(-50%) scale(0.85);
+                padding:10px 14px;
+            }
+            @keyframes scrollBounce{
+                0%,100%{transform:translateX(-50%) scale(0.85) translateY(0);}
+                50%{transform:translateX(-50%) scale(0.85) translateY(-8px);}
+            }
+            .hero-cta{flex-direction:column;align-items:center;width:100%;}
+            .hero-cta-btn{width:100%;justify-content:center;}
+
+            /* Greeting */
+            .greeting-image-box{height:240px;}
+            .greeting-content h3{font-size:1.15rem;}
+            .greeting-content .greeting-hello{font-size:1rem;}
+
+            /* Value Cards */
+            .value-card{min-height:250px;}
+
+            /* Tagline Box */
+            .tagline-box{padding:16px 16px;}
+
+            /* Overview */
+            .overview-row{grid-template-columns:100px 1fr;gap:12px;padding:16px 0;}
+
+            /* Network Map */
+            .network-map-container{min-height:260px;}
+
+            /* Business Cards */
+            .business-card{min-height:auto;}
+            .business-card h3{font-size:1.65rem;min-height:auto;margin-bottom:16px;}
+            .business-card ul{font-size:1.05rem;line-height:1.7;min-height:auto;}
+            .business-card ul li{margin-bottom:6px;}
+            .business-card-content{padding:24px 20px;}
+
+            /* Eco Cards */
+            .eco-card-text h4{font-size:1.19rem;}
+            .eco-card-text p{font-size:0.9rem;}
+
+            /* Air Cards */
+            .air-card-header h4{font-size:1rem;}
+            .air-card-desc{font-size:0.86rem;}
+
+            /* Process Cards */
+            .process-card h4{font-size:1.06rem;min-height:auto;}
+            .process-card p{font-size:0.86rem;}
+
+            /* Org Chart — single column */
+            .org-teams{grid-template-columns:1fr;}
+            .expertise-cards{grid-template-columns:1fr;}
+
+            /* Patents — single column */
+            .patents-grid{grid-template-columns:1fr;}
+
+            /* Equipment */
+            .equip-item .count{font-size:1.5rem;}
+
+            /* History Section */
+            .history-header { margin-bottom: 32px; }
+            .history-title { font-size: clamp(1.6rem, 6vw, 2rem); margin-bottom: 12px; }
+            .history-subtitle { font-size: 1rem; }
+            .history-divider { margin-top: 16px; }
+            .h-dot { width: 5px; height: 5px; }
+            .h-line { width: 36px; height: 2px; }
+            .h-text { font-size: 0.8rem; }
+            .history-container { background: transparent; }
+            .history-tabs { flex-direction: row; overflow-x: auto; margin-bottom: 30px; }
+            .history-tab-btn { padding: 12px 10px; min-width: 100px; }
+            .tab-period { font-size: 0.7rem; margin-bottom: 3px; }
+            .tab-name { font-size: 0.85rem; }
+            .timeline-view { padding: 0 16px 20px 16px; }
+            .timeline-vertical-line { left: 22px; top: 0; bottom: 0; width: 2px; }
+            .timeline-content-area { gap: 32px; }
+            .timeline-entry { flex-direction: row; gap: 16px; padding: 8px 0; }
+            .timeline-icon-box { width: 12px; height: 12px; border-width: 2px; box-shadow: 0 0 0 1px #e0e0e0; }
+            .timeline-entry:hover .timeline-icon-box { transform: scale(1.15); }
+            .timeline-text-box { padding: 0; border: none; background: transparent; }
+            .timeline-date { font-size: 1.15rem; margin-bottom: 6px; padding: 0; background: transparent; }
+            .timeline-desc { font-size: 0.9rem; line-height: 1.7; }
+            .analyst-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+            .analyst-card { padding: 20px; border-radius: 12px; }
+            .analyst-title { font-size: 0.95rem; }
+            .analyst-desc { font-size: 0.85rem; }
+
+            /* History Footer */
+            .history-footer { flex-direction: column; gap: 12px; text-align: center; padding: 20px; font-size: 0.7rem; }
+            .footer-icons { justify-content: center; }
+
+            /* CTA Section */
+            .cta-section{padding:50px 16px;}
+            .cta-content{padding:0 16px;}
+            .cta-content h2{font-size:clamp(1.5rem, 5vw, 1.8rem);}
+            .cta-content p{font-size:0.95rem;margin-bottom:24px;}
+
+            /* CTA Buttons */
+            .cta-buttons{flex-direction:column;align-items:center;width:100%;}
+            .cta-btn,.cta-btn-secondary{width:100%;justify-content:center;padding:14px 32px;font-size:0.95rem;}
+
+            /* Contact Modal */
+            .modal-content{padding:24px 16px;}
+            .modal-header h2{font-size:1.3rem;}
+
+            /* Footer */
+            .footer{padding:40px 16px 24px;}
+            .footer-inner{max-width:100%;overflow-x:hidden;}
+            .footer-title{font-size:1.4rem;margin-bottom:40px;}
+            .footer-grid{gap:30px;margin-bottom:30px;}
+            .footer-hq .logo-text{font-size:1.2rem;margin-bottom:20px;}
+            .footer-hq h3{font-size:1.1rem;margin-bottom:12px;}
+            .footer-hq p,.footer-hq .contact-info span{font-size:0.9rem;}
+            .footer-factories h3{font-size:1.1rem;margin-bottom:18px;}
+            .factory-item{gap:10px;margin-bottom:16px;padding-bottom:16px;}
+            .factory-pin{width:28px;height:28px;}
+            .factory-item strong{font-size:0.95rem;}
+            .factory-item span{font-size:0.8rem;}
+            .footer-bottom{font-size:0.8rem;padding-top:20px;}
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">SHINHWA <span>E&P</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#company">Company</a></li>
+                <li><a href="#business">Business</a></li>
+                <li><a href="technology.html">Technology</a></li>
+                <li><a href="pr-center.html">PR Center</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="lang-switch" id="langSwitch">
+                <a href="../index.html" class="lang-btn" title="한국어">KR</a>
+                <span class="lang-divider">|</span>
+                <a href="index.html" class="lang-btn active" title="English">EN</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-slideshow">
+            <div class="hero-slide active" style="background-image: url('../image/h1.webp');"></div>
+            <div class="hero-slide" style="background-image: url('../image/h2.webp');"></div>
+            <div class="hero-slide" style="background-image: url('../image/h3.webp');"></div>
+            <div class="hero-slide" style="background-image: url('../image/h4.webp');"></div>
+            <div class="hero-slide" style="background-image: url('../image/h5.webp');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text-box">
+                <span class="hero-tagline">Engineering the Future</span>
+                <h1 class="hero-title">
+                    <span class="ht-line ht-line-1">TOTAL ENGINEERING &</span>
+                    <span class="ht-line ht-line-2 ht-gradient-move" data-text="ECO-PLANT SOLUTION">ECO-PLANT SOLUTION</span>
+                    <span class="ht-line ht-line-3">PROVIDER</span>
+                </h1>
+                <div class="hero-divider"></div>
+                <p class="hero-subtitle">Smart engineering that creates future value — your trusted technology partner, <span class="hero-brand">SHINHWA E&P</span>, is with you.<span class="hero-cursor"></span></p>
+                <div class="hero-cta">
+                    <a href="#business" class="hero-cta-btn primary"><i class="fas fa-arrow-right"></i> View Business</a>
+                    <button class="hero-cta-btn secondary contact-modal-trigger"><i class="fas fa-envelope"></i> Contact Us</button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#company" class="hero-scroll-inner">
+                <div class="hero-scroll-mouse"></div>
+                <span class="hero-scroll-label">Scroll</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="section bg-lighter" id="company">
+        <div class="section-inner">
+            
+            <div class="greeting-wrapper fade-in">
+                <div class="greeting-image-box">
+                    <img src="../image/c1.webp" alt="SHINHWA E&P Company Overview" loading="lazy">
+                </div>
+                <div class="greeting-content">
+                    <h3>Creating the Environmental &amp; Energy Paradigm<br>through Innovation and Challenge.</h3>
+                    <p class="greeting-hello">
+                        Welcome to the SHINHWA E&P website.
+                    </p>
+                    <p>
+                        Since its founding, SHINHWA E&P has grown into a trusted eco-friendly engineering company by delivering optimal solutions in the environmental and energy sectors. We continuously strive for a smart future environment and sustainable development.
+                    </p>
+                    <p>
+                        We hold specialized solutions in soil remediation plants, air pollution control facilities, resource circulation plants, and precision industrial machinery manufacturing. Through a customer-oriented business model, we provide future-leading technologies that contribute to creating customer value.
+                    </p>
+                    <p>
+                        All of our employees embrace an open corporate culture, and we will do our best to become true partners who grow together with our customers.
+                    </p>
+                    <div class="greeting-signature">
+                        - CEO, SHINHWA E&P Co., Ltd. — Shin Sung-hyeon -
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="section-inner">
+            <h2 class="section-title fade-in">Company Overview & Network</h2>
+            <div class="overview-grid">
+                <div class="overview-table fade-in-left">
+                    <h3>Company Overview</h3>
+                    <div class="overview-row"><div class="overview-label">Company</div><div class="overview-value">SHINHWA E&P Co., Ltd.</div></div>
+                    <div class="overview-row"><div class="overview-label">CEO</div><div class="overview-value">Shin Sung-hyeon</div></div>
+                    <div class="overview-row"><div class="overview-label">Founded</div><div class="overview-value">January 2008</div></div>
+                    <div class="overview-row"><div class="overview-label">Business</div><div class="overview-value">Environmental Specialized Construction, Air Pollution Control, Environmental Services &amp; R&amp;D, Equipment Manufacturing</div></div>
+                </div>
+                
+                <!-- [NEW] Interactive Network Map Replacement -->
+                <div class="network-map-container fade-in-right">
+                    <div class="map-title-overlay">
+                        <h3>Network Map</h3>
+                    </div>
+                    
+                    <!-- Background Map of Korea (User Uploaded Image) -->
+                    <div class="korea-map-bg"></div>
+
+                    <!-- Removed HTML Pins since image has text baked in -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-lighter">
+        <div class="section-inner">
+            <h2 class="section-title fade-in">Business Portfolio</h2>
+            <div class="business-grid">
+                <div class="business-card fade-in"><div class="business-card-bg" style="background-image:url('../image/B1.webp');"></div><div class="business-card-overlay"></div><div class="business-card-content"><div><h3>Eco-Plant<br>Solution</h3><ul><li>Marine Dredged Soil Treatment Plant</li><li>Resource Circulation Plant</li><li>Organic Sludge Drying &amp; Carbonization System</li><li>Contaminated Soil Remediation System</li></ul></div></div></div>
+                <div class="business-card fade-in"><div class="business-card-bg" style="background-image:url('../image/B2.webp');"></div><div class="business-card-overlay"></div><div class="business-card-content"><div><h3>Air Pollution<br>Control</h3><ul><li>Dust collection &amp; ring filter manufacturing/installation</li><li>Waste incinerator manufacturing &amp; installation</li><li>A/C filters, scrubbers, etc.</li></ul></div></div></div>
+                <div class="business-card fade-in"><div class="business-card-bg" style="background-image:url('../image/B3.webp');"></div><div class="business-card-overlay"></div><div class="business-card-content"><div><h3>Industrial<br>Machine & Plant</h3><ul><li>Industrial machinery, large-scale ducts</li><li>Large steel structures &amp; plant fabrication/installation</li></ul></div></div></div>
+                <div class="business-card fade-in"><div class="business-card-bg" style="background-image:url('../image/B4.webp');"></div><div class="business-card-overlay"></div><div class="business-card-content"><div><h3>Engineering<br>& Developer</h3><ul><li>Project feasibility study (FS)</li><li>Basic &amp; detailed design / Engineering</li><li>EPC Management</li></ul></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [UPDATED] SECTION 5: HISTORY OF GROWTH (Revised Style) -->
+    <section class="section bg-lighter">
+        <div class="section-inner">
+
+            <header class="history-header fade-in">
+                <h2 class="history-title">
+                    SHINHWA E&P Growth History <span>(History)</span>
+                </h2>
+                <p class="history-subtitle">
+                    "From Proprietary Technology to a Global Solution Enterprise"
+                </p>
+                <div class="history-divider">
+                    <span class="h-dot"></span>
+                    <span class="h-line"></span>
+                    <span class="h-text">Growth Trajectory</span>
+                    <span class="h-line"></span>
+                    <span class="h-dot"></span>
+                </div>
+            </header>
+
+            <div class="history-container fade-in">
+                <!-- Navigation Tabs -->
+                <div class="history-tabs" id="tab-container">
+                    <!-- Tabs will be injected here by JS -->
+                </div>
+
+                <!-- Timeline View -->
+                <div class="timeline-view">
+                    <!-- Vertical Line -->
+                    <div class="timeline-vertical-line"></div>
+                    
+                    <div id="timeline-content" class="timeline-content-area">
+                        <!-- Timeline items will be injected here by JS -->
+                    </div>
+                </div>
+
+                <!-- Footer info in the card -->
+                <div class="history-footer">
+                    <div class="footer-icons">
+                        <span class="footer-icon-item">
+                            <svg style="width:12px; height:12px; margin-right:4px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Proprietary Tech
+                        </span>
+                        <span class="footer-icon-item">
+                            <svg style="width:12px; height:12px; margin-right:4px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                            Global Market
+                        </span>
+                        <span class="footer-icon-item">
+                            <svg style="width:12px; height:12px; margin-right:4px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            Infrastructure Innovation
+                        </span>
+                    </div>
+                    <div style="font-weight:600; letter-spacing: -0.025em;">
+                        &copy; 2026 SHINWHA E&P. ALL RIGHTS RESERVED.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analyst Insights -->
+            <div class="analyst-grid fade-in">
+                <div class="analyst-card">
+                    <h3 class="analyst-title text-blue-700">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        Scale-up Completion through CAPEX Investment
+                    </h3>
+                    <p class="analyst-desc">
+                        Following the 2019 capital increase, expansion of manufacturing bases in Gyeongju and Changnyeong secured capacity for large plant orders, laying the foundation for full-scale revenue upside.
+                    </p>
+                </div>
+                <div class="analyst-card">
+                    <h3 class="analyst-title text-emerald-700">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A3.323 3.323 0 0010.605 7.065a11.062 11.062 0 01-4.694 5.503 3.328 3.328 0 001.52 4.145 11.07 11.07 0 015.541 4.545 3.323 3.323 0 006.046-1.541 11.074 11.074 0 015.541-4.545 3.328 3.328 0 001.52-4.145 11.062 11.062 0 01-4.694-5.503z"></path></svg>
+                        Unrivaled Environmental Technology IP Portfolio
+                    </h3>
+                    <p class="analyst-desc">
+                        Patent assets spanning from upstream to downstream—including dredged soil treatment and sludge fuel conversion—serve as barriers to entry for high-value-added engineering beyond simple construction.
+                    </p>
+                </div>
+                <div class="analyst-card">
+                    <h3 class="analyst-title text-indigo-700">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                        Leap to Global Solution Provider
+                    </h3>
+                    <p class="analyst-desc">
+                        Building on the Kuwait KOC reference, proven EPC execution capabilities have been demonstrated, and from the 2026 vision declaration, expansion of market share in emerging eco-plant markets accelerates.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="section-inner">
+            <h2 class="section-title fade-in" style="text-align:center;">Organization & Key Manpower</h2>
+            <div class="org-chart">
+                <div class="org-box ceo fade-in"><i class="fas fa-user-tie"></i> CEO</div>
+                <div class="org-connector"></div>
+                <div class="org-teams fade-in">
+                    <div class="org-team-card"><i class="fas fa-industry"></i><h4>Production</h4><div class="sub">(Production Dept.)</div></div>
+                    <div class="org-team-card"><i class="fas fa-drafting-compass"></i><h4>Design</h4><div class="sub">(Design Dept.)</div></div>
+                    <div class="org-team-card"><i class="fas fa-handshake-angle"></i><h4>Tech Sales</h4><div class="sub">(Tech Sales Dept.)</div></div>
+                    <div class="org-team-card"><i class="fas fa-flask-vial"></i><h4>R&amp;D</h4><div class="sub">(R&amp;D Dept.)</div></div>
+                </div>
+                <div class="expertise-cards fade-in">
+                    <div class="expertise-card"><h4><i class="fas fa-wrench"></i> Mechanical / Piping</h4><ul><li>Certified general machinery &amp; construction machinery engineers</li><li>ASME Code Pressure Vessel Design Specialist</li></ul></div>
+                    <div class="expertise-card"><h4><i class="fas fa-leaf"></i> Environment / Chemical</h4><ul><li>Certified air quality &amp; water quality engineers</li><li>Process design for environmental plants (dust collection/incineration/water treatment)</li></ul></div>
+                    <div class="expertise-card"><h4><i class="fas fa-hard-hat"></i> Construction / Safety</h4><ul><li>Certified industrial safety &amp; civil/architectural engineers</li><li>Comprehensive on-site management and supervision capability</li></ul></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="section-inner">
+            <h2 class="section-title fade-in">Licenses & Certifications</h2>
+            <p class="section-subtitle fade-in">Official registrations and compliance for quality and environmental standards.</p>
+            <div class="license-list">
+                <div class="license-item fade-in"><div class="license-icon"><i class="fas fa-certificate"></i></div><div><h4>Environmental Specialized Construction License</h4><p>Water Quality Field (Reg. No. 27) / Air Quality Field</p></div></div>
+                <div class="license-item fade-in"><div class="license-icon"><i class="fas fa-certificate"></i></div><div><h4>Pollution Control Facility Business License</h4><p>Air Pollution Control Facility Business</p></div></div>
+                <div class="license-item fade-in"><div class="license-icon"><i class="fas fa-circle-check"></i></div><div><h4>Business Registration Certificate</h4><p>Type: Manufacturing, Services / Items: Industrial Machinery, Non-Metallic Mineral Processing</p></div></div>
+                <div class="license-item fade-in"><div class="license-icon"><i class="fas fa-circle-check"></i></div><div><h4>Factory Registration Certificate</h4><p>Gimhae, Changnyeong, Gyeongju factories registered</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light" id="business">
+        <div class="section-inner">
+            <div style="margin-bottom: 20px;">
+                <span style="font-size: 1rem; font-weight: 700; color: var(--navy); background: var(--gold); padding: 6px 16px; border-radius: 6px; display: inline-block;">Business</span>
+            </div>
+            <h2 class="section-title fade-in" style="text-align:center;">Total Plant & Engineering Solutions</h2>
+            <p class="section-subtitle fade-in" style="text-align:center;">From design to fabrication, installation, and management — your integrated solution partner</p>
+            <div class="process-flow">
+                <div class="process-card fade-in" style="position:relative;"><div class="process-card-img" style="background-image:url('../image/T1.webp');"></div><div class="process-card-text"><h4>Process Engineering</h4><p>Feasibility analysis and basic/detailed plant design for optimal efficiency</p></div><div class="process-arrow"><i class="fas fa-arrow-right"></i></div></div>
+                <div class="process-card fade-in" style="position:relative;"><div class="process-card-img" style="background-image:url('../image/T2.webp');"></div><div class="process-card-text"><h4>Advanced Fabrication</h4><p>Precision manufacturing of industrial machinery, environmental equipment, and large steel structures</p></div><div class="process-arrow"><i class="fas fa-arrow-right"></i></div></div>
+                <div class="process-card fade-in" style="position:relative;"><div class="process-card-img" style="background-image:url('../image/T3.webp');"></div><div class="process-card-text"><h4>Installation &amp; Commissioning</h4><p>On-site installation, commissioning, and performance guarantee testing for environmental plants</p></div><div class="process-arrow"><i class="fas fa-arrow-right"></i></div></div>
+                <div class="process-card fade-in"><div class="process-card-img" style="background-image:url('../image/T4.webp');"></div><div class="process-card-text"><h4>Technical Consulting</h4><p>Environmental licensing support, technical diagnosis, and integrated EPC management consulting</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-lighter">
+        <div class="section-inner">
+            <div style="margin-bottom: 20px;">
+                <span style="font-size: 1rem; font-weight: 700; color: var(--navy); background: var(--gold); padding: 6px 16px; border-radius: 6px; display: inline-block;">Business</span>
+            </div>
+            <h2 class="section-title fade-in" style="text-align:center;">Eco-Plant Solution</h2>
+            <p class="section-subtitle fade-in" style="text-align:center;">Sustainable Engineering for Resource Circulation</p>
+            <div class="eco-grid">
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('../image/E1.webp');"></div><div class="eco-card-text"><h4>Marine Dredged Soil Treatment Plant</h4><p>Precision pre-treatment of high-salinity and organic matter<br>Large-capacity continuous treatment system (10~100 ton/hr)<br>Eco-friendly resource circulation of dredged soil</p></div></div>
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('../image/E2.webp');"></div><div class="eco-card-text"><h4>Resource Circulation Plant</h4><p>Waste-to-Energy (WtE) and high-efficiency heat recovery system<br>Multi-stage flue gas treatment (Cyclone, Scrubber)<br>Zero emission of air pollutants (SOx, NOx, dust)</p></div></div>
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('../image/E3.webp');"></div><div class="eco-card-text"><h4>Organic Sludge Drying &amp; Carbonization System</h4><p>Proprietary patented technology applied<br>80% dramatic volume reduction (Volume Reduction)<br>Eco-friendly solid fuel production (Bio-Solid Fuel)</p></div></div>
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('../image/E4.webp');"></div><div class="eco-card-text"><h4>Contaminated Soil Remediation &amp; Restoration System</h4><p>Precision remediation of complex contamination (TPH, heavy metals)<br>High-efficiency particle separation and washing mechanism<br>Reuse of remediated soil as fill material and site value restoration</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="section-inner">
+            <div style="margin-bottom: 20px;">
+                <span style="font-size: 1rem; font-weight: 700; color: var(--navy); background: var(--gold); padding: 6px 16px; border-radius: 6px; display: inline-block;">Business</span>
+            </div>
+            <h2 class="section-title fade-in" style="text-align:center;">Air Pollution Control</h2>
+            <p class="section-subtitle fade-in" style="text-align:center;">Clean Air Technology & Systems</p>
+            <div class="air-grid">
+                <div class="air-card fade-in"><div class="air-card-header"><h4>High-Efficiency Dust Collection</h4></div><div class="air-card-img" style="background-image:url('../image/A1.webp');"></div><div class="air-card-desc">Bag filter, cyclone, and ring filter applied<br>High-performance equipment capturing 99.9% of fine dust</div></div>
+                <div class="air-card fade-in"><div class="air-card-header"><h4>Hazardous Gas Scrubber</h4></div><div class="air-card-img" style="background-image:url('../image/A2.webp');"></div><div class="air-card-desc">Packed tower, spray tower<br>Liquid scrubbing of acidic/alkaline gases</div></div>
+                <div class="air-card fade-in"><div class="air-card-header"><h4>Adsorption &amp; Deodorization</h4></div><div class="air-card-img" style="background-image:url('../image/A3.webp');"></div><div class="air-card-desc">Activated carbon tower (A/C Tower)<br>Physical adsorption removal of VOCs and odors</div></div>
+                <div class="air-card fade-in"><div class="air-card-header"><h4>Waste Incineration Plant</h4></div><div class="air-card-img" style="background-image:url('../image/A4.webp');"></div><div class="air-card-desc">Incinerator, waste heat recovery system<br>High-temperature oxidation and volume reduction of combustible waste</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-lighter" id="technology">
+        <div class="section-inner">
+            <h2 class="section-title fade-in" style="text-align:center;">Intellectual Property & Patents</h2>
+            <p class="section-subtitle fade-in" style="text-align:center;">Our Commitment to Innovation and Sustainable Solutions</p>
+            <div class="patents-grid">
+                <div class="patent-card fade-in"><div class="patent-icon"><i class="fas fa-award"></i></div><div class="patent-no">Patent No. 10-2177299</div><h4>Sorting Treatment Device for Dredged Soil</h4><div class="patent-en">(Sewage Dredged Soil)</div></div>
+                <div class="patent-card fade-in"><div class="patent-icon"><i class="fas fa-award"></i></div><div class="patent-no">Patent No. 10-2141236</div><h4>Purification System for Dredged Soil</h4><div class="patent-en">(Various Dredged Soil Types)</div></div>
+                <div class="patent-card fade-in"><div class="patent-icon"><i class="fas fa-award"></i></div><div class="patent-no">Patent No. 10-1979905</div><h4>Soil Purification System</h4><div class="patent-en">(Contaminated Soil Remediation)</div></div>
+                <div class="patent-card fade-in"><div class="patent-icon"><i class="fas fa-award"></i></div><div class="patent-no">Patent No. 10-1852178</div><h4>Sludge Fuel Conversion System</h4><div class="patent-en">(Sludge Fuelization)</div></div>
+                <div class="patent-card fade-in"><div class="patent-icon"><i class="fas fa-award"></i></div><div class="patent-no">Patent No. 10-1055794</div><h4>Multifunction Complex Treatment Device</h4><div class="patent-en">(Multi-purpose Processing)</div></div>
+                <div class="patent-card fade-in"><div class="patent-icon"><i class="fas fa-award"></i></div><div class="patent-no">Utility Model</div><h4>Heavy Metal Separator &amp; Filter for Dust Collector</h4><div class="patent-en">(Registered Design)</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="section-inner">
+            <!-- [UPDATED] Value Cards Section -->
+            <div class="value-cards-wrapper" style="margin-top: 100px;">
+                <h2 class="smartest-title fade-in">The Smartest Answer<br>for Your Business</h2>
+                <div class="value-cards fade-in">
+                    <!-- Solution Card -->
+                    <div class="value-card">
+                        <div class="value-card-bg" style="background-image: url('../image/S1.webp');"></div>
+                        <div class="value-card-overlay"></div>
+                        <div class="value-card-content">
+                            <h3>Solution</h3>
+                            <p>Patented technology that turns<br>the impossible into reality</p>
+                        </div>
+                    </div>
+                    <!-- Cost Card -->
+                    <div class="value-card">
+                        <div class="value-card-bg" style="background-image: url('../image/S2.webp');"></div>
+                        <div class="value-card-overlay"></div>
+                        <div class="value-card-content">
+                            <h3>Cost</h3>
+                            <p>Overwhelming price competitiveness<br>built on in-house production</p>
+                        </div>
+                    </div>
+                    <!-- Trust Card -->
+                    <div class="value-card">
+                        <div class="value-card-bg" style="background-image: url('../image/S3.webp');"></div>
+                        <div class="value-card-overlay"></div>
+                        <div class="value-card-content">
+                            <h3>Trust</h3>
+                            <p>Trust proven by 18 years<br>of accident-free, flawless construction</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tagline-box fade-in"><p>We solve complex problems clearly and maximize cost efficiency.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-bg"></div>
+        <div class="cta-content fade-in">
+            <h2>Ready to Start Your Project?</h2>
+            <p>Your best partner for eco-friendly plant solutions</p>
+            <div class="cta-buttons">
+                <button class="cta-btn contact-modal-trigger"><i class="fas fa-envelope"></i> Contact Us</button>
+                <a href="#business" class="cta-btn-secondary"><i class="fas fa-briefcase"></i> View Business</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <h2 class="footer-title fade-in">Contact Us</h2>
+            <div class="footer-grid">
+                <div class="footer-hq fade-in-left">
+                    <div class="logo-text"><i class="fas fa-cog"></i> SHINHWA E&P</div>
+                    <h3>Headquarters (Busan, Korea)</h3>
+                    <p>19, Asiad-daero 208beon-gil, Dongnae-gu, Busan, Korea</p>
+                    <div class="contact-info">
+                        <span><i class="fas fa-phone"></i> Tel: 051) 311-9516</span>
+                        <span><i class="fas fa-fax"></i> Fax: 055) 311-9519</span>
+                        <span><i class="fas fa-envelope"></i> Email: shinhwa9516@daum.net</span>
+                    </div>
+                    <div class="footer-social-wrap">
+                        <p class="footer-social-label">Follow Us</p>
+                        <div class="footer-social">
+                            <a href="https://www.youtube.com" class="social-youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><!-- 채널 개설 후 실제 URL로 교체 -->
+                            <a href="https://blog.naver.com" class="social-naver" target="_blank" rel="noopener noreferrer" aria-label="Naver Blog"><img src="../image/naver-blog.png" alt="Naver Blog"></a><!-- 채널 개설 후 실제 URL로 교체 -->
+                            <a href="https://www.instagram.com" class="social-instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><!-- 채널 개설 후 실제 URL로 교체 -->
+                            <a href="https://www.x.com" class="social-x" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a><!-- 채널 개설 후 실제 URL로 교체 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-factories fade-in-right">
+                    <h3>Factory Network</h3>
+                    <div class="factory-item"><div class="factory-pin"><i class="fas fa-location-dot"></i></div><div><strong>Gimhae (Sangdong)</strong><span>891 Dongbuk-ro, Sangdong-myeon, Gimhae, Gyeongnam (055-311-3500)</span></div></div>
+                    <div class="factory-item"><div class="factory-pin"><i class="fas fa-location-dot"></i></div><div><strong>Gyeongju</strong><span>418-1 Duryu-ri, Angang-eup, Gyeongju, Gyeongbuk (051-311-9516)</span></div></div>
+                    <div class="factory-item"><div class="factory-pin"><i class="fas fa-location-dot"></i></div><div><strong>Changnyeong</strong><span>1050 Hakgye-ri, Namji-eup, Changnyeong-gun, Gyeongnam (051-311-9516)</span></div></div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 SHINHWA E&P Co., Ltd. All Rights Reserved.</p></div>
+        </div>
+    </footer>
+
+    <script>
+        /* 1. 이미지 슬라이드쇼 */
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 3000);
+
+        /* 2. 파티클 엔진 (enhanced with connecting lines) */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const isMobile = window.innerWidth < 768;
+        const particleCount = isMobile ? 25 : 45;
+        const connectDist = 140;
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.speedY = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.4 + 0.15;
+                const isGreen = Math.random() > 0.3;
+                this.r = isGreen ? 76 : 200;
+                this.g = isGreen ? 175 : 169;
+                this.b = isGreen ? 80 : 81;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.r},${this.g},${this.b},${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        }
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < connectDist) {
+                        const alpha = (1 - dist / connectDist) * 0.12;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(76,175,80,${alpha})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            if (!isMobile) drawLines();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => { initCanvas(); createParticles(); });
+        initCanvas(); createParticles(); animate();
+
+        /* 3. 모바일 메뉴 및 스크롤 */
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        function openMobileNav() {
+            navLinks.classList.add('open');
+            toggleIcon.classList.remove('fa-bars');
+            toggleIcon.classList.add('fa-times');
+        }
+
+        function closeMobileNav() {
+            navLinks.classList.remove('open');
+            toggleIcon.classList.remove('fa-times');
+            toggleIcon.classList.add('fa-bars');
+        }
+
+        mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navLinks.classList.contains('open')) {
+                closeMobileNav();
+            } else {
+                openMobileNav();
+            }
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileNav();
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
+                closeMobileNav();
+            }
+        });
+
+        document.addEventListener('touchstart', (e) => {
+            if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
+                closeMobileNav();
+            }
+        }, { passive: true });
+
+        /* --- Optimized Scroll Handler: rAF-throttled, passive, no layout thrashing --- */
+        const navbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navLinksList = document.querySelectorAll('.nav-links a');
+
+        // Pre-cache section offsets (recalculate on resize, not on every scroll)
+        let sectionOffsets = [];
+        function cacheSectionOffsets() {
+            sectionOffsets = Array.from(sections).map(section => ({
+                id: section.getAttribute('id'),
+                top: section.offsetTop
+            }));
+        }
+        cacheSectionOffsets();
+        window.addEventListener('resize', cacheSectionOffsets, { passive: true });
+
+        let scrollTicking = false;
+        function onScroll() {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+                const scrollY = window.scrollY;
+
+                // Navbar state
+                navbar.classList.toggle('scrolled', scrollY > 50);
+
+                // Active nav link — reads from cached offsets (no forced reflow)
+                let current = '';
+                for (let i = 0; i < sectionOffsets.length; i++) {
+                    if (scrollY >= sectionOffsets[i].top - 150) {
+                        current = sectionOffsets[i].id;
+                    }
+                }
+                navLinksList.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href').includes(current));
+                });
+
+                scrollTicking = false;
+            });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+
+        /* Pause hero animations when scrolled out of viewport (saves GPU on mobile) */
+        const heroEl = document.querySelector('.hero');
+        if (heroEl) {
+            const heroObserver = new IntersectionObserver(([entry]) => {
+                heroEl.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+                heroEl.querySelectorAll('[style*="animation"], .hero-overlay, .hero-divider, .hero-brand, .hero-scroll-mouse').forEach(el => {
+                    el.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+                });
+            }, { threshold: 0 });
+            heroObserver.observe(heroEl);
+        }
+
+        /* -----------------------------------------------------
+           4. [NEW] HISTORY TAB LOGIC
+           ----------------------------------------------------- */
+        
+        // Icon SVG strings for reuse
+        const icons = {
+            globe: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>`,
+            factory: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>`,
+            shield: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A3.323 3.323 0 0010.605 7.065a11.062 11.062 0 01-4.694 5.503 3.328 3.328 0 001.52 4.145 11.07 11.07 0 015.541 4.545 3.323 3.323 0 006.046-1.541 11.074 11.074 0 015.541-4.545 3.328 3.328 0 001.52-4.145 11.062 11.062 0 01-4.694-5.503z"></path></svg>`,
+            building: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>`,
+            settings: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>`,
+            zap: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`,
+            award: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>`,
+            trend: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>`,
+            check: `<svg style="width:20px; height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+            chevron: `<svg style="width:24px; height:24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`
+        };
+
+        const growthData = [
+            {
+                period: "2020 ~ 2026",
+                title: "Infrastructure Innovation & Integrated Solutions",
+                colorClass: "text-blue-600",
+                bgClass: "bg-blue-50",
+                activeTabClass: "tab-active-blue",
+                iconBgClass: "bg-blue-600",
+                items: [
+                    { date: "2026. 01", text: "Global Eco-Plant Solution Provider vision declared and sustainable growth drivers secured", icon: icons.globe },
+                    { date: "2025. 08", text: "Latest manufacturing infrastructure expanded and factory registrations renewed", icon: icons.factory },
+                    { date: "2023. 01", text: "Water quality environmental construction license added, completing air & water integrated environmental solutions", icon: icons.shield },
+                    { date: "2022. 05", text: "Gimhae factory expanded, reinforcing the Yeongnam region production network", icon: icons.building },
+                    { date: "2021. 11", text: "Manufacturing base expanded through acquisition of Changnyeong factory", icon: icons.settings },
+                    { date: "2021. 03", text: "HQ expanded and relocated in Dongnae-gu, Busan; smart management environment established", icon: icons.zap },
+                    { date: "2020. 11", text: "Patent registered for dredged soil sorting device, enhancing technological competitiveness", icon: icons.award },
+                    { date: "2020. 07", text: "Large plant manufacturing capability secured through acquisition of Gyeongju factory", icon: icons.factory }
+                ]
+            },
+            {
+                period: "2015 ~ 2019",
+                title: "Proprietary Technology Advancement & Business Diversification",
+                colorClass: "text-emerald-600",
+                bgClass: "bg-emerald-50",
+                activeTabClass: "tab-active-emerald",
+                iconBgClass: "bg-emerald-600",
+                items: [
+                    { date: "2019. 02", text: "Financial structure strengthened through capital increase; new business investment foundation established", icon: icons.trend },
+                    { date: "2019. 01", text: "Patents registered for various dredged soil purification and soil remediation systems", icon: icons.award },
+                    { date: "2018. 04", text: "Sludge fuel conversion system patent registered, securing first-mover advantage in resource circulation", icon: icons.check },
+                    { date: "2015. 07", text: "HQ and Gimhae factory relocated; production process management system upgraded", icon: icons.settings }
+                ]
+            },
+            {
+                period: "2003 ~ 2014",
+                title: "Environmental Technology Foundation & Global Expansion",
+                colorClass: "text-indigo-600",
+                bgClass: "bg-indigo-50",
+                activeTabClass: "tab-active-indigo",
+                iconBgClass: "bg-indigo-600",
+                items: [
+                    { date: "2014. 05", text: "Thermal desorption system for contaminated soil supplied to Kuwait (KOC), marking overseas market entry", icon: icons.globe },
+                    { date: "2012. 12", text: "Utility model registered for heavy metal separator; vibration separator design registered", icon: icons.award },
+                    { date: "2011. 08", text: "Multifunctional complex treatment device patented, proving plant engineering capability", icon: icons.award },
+                    { date: "2010. 02", text: "Air pollution control facility business registered; air environment solution expertise strengthened", icon: icons.shield },
+                    { date: "2009. 07", text: "Proprietary technology secured through utility model registration for dust collector filter", icon: icons.settings },
+                    { date: "2008. 01", text: "SHINHWA E&P Co., Ltd. incorporated; full-scale eco-management system launched", icon: icons.building },
+                    { date: "2003. 01", text: "Shinhwa Industries established; environmental remediation business commenced", icon: icons.check }
+                ]
+            }
+        ];
+
+        let currentActiveTab = 0;
+
+        function renderTabs() {
+            const container = document.getElementById('tab-container');
+            if(!container) return;
+            
+            container.innerHTML = growthData.map((phase, index) => `
+                <button
+                    onclick="switchTab(${index})"
+                    class="history-tab-btn ${currentActiveTab === index ? phase.activeTabClass : ''}"
+                >
+                    <span class="tab-period">${phase.period}</span>
+                    <span class="tab-name">${phase.title}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderTimeline() {
+            const content = document.getElementById('timeline-content');
+            if(!content) return;
+
+            const activeData = growthData[currentActiveTab];
+            
+            // Generate HTML for timeline items
+            content.innerHTML = activeData.items.map((item, idx) => `
+                <div class="timeline-entry fade-in visible">
+                    <!-- Icon Container -->
+                    <div class="timeline-icon-box ${activeData.iconBgClass}">
+                        ${item.icon}
+                    </div>
+
+                    <!-- Content Box -->
+                    <div class="timeline-text-box ${activeData.bgClass}">
+                        <div style="margin-bottom:8px;">
+                            <span class="timeline-date ${activeData.colorClass}">
+                                ${item.date}
+                            </span>
+                        </div>
+                        <p class="timeline-desc">
+                            ${item.text}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(index) {
+            currentActiveTab = index;
+            renderTabs();
+            renderTimeline();
+        }
+
+        // Init History Logic and Contact Modal when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTabs();
+            renderTimeline();
+
+            /* Contact Modal Functionality */
+            const modal = document.getElementById('contactModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const modalOverlay = document.querySelector('.modal-overlay');
+            const contactForm = document.getElementById('contactForm');
+
+            // Open modal - attach to modal trigger buttons only
+            document.querySelectorAll('.contact-modal-trigger').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                });
+            });
+
+            // Close modal function
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = ''; // Restore scrolling
+            }
+
+            // Close modal with close button
+            closeModalBtn.addEventListener('click', closeModal);
+
+            // Close modal when clicking overlay
+            modalOverlay.addEventListener('click', closeModal);
+
+            // Close modal with ESC key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+
+            // EmailJS Configuration - REPLACE THESE VALUES AFTER CREATING EMAILJS ACCOUNT
+            const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';      // Replace after EmailJS setup
+            const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';    // Replace after EmailJS setup
+            const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';      // Replace after EmailJS setup
+
+            // Initialize EmailJS
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+
+            // Form validation helper
+            function validateForm() {
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+
+                if (!name) {
+                    alert('Please enter your name or company name.');
+                    return false;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email || !emailRegex.test(email)) {
+                    alert('Please enter a valid email address.');
+                    return false;
+                }
+
+                if (!phone) {
+                    alert('Please enter your phone number.');
+                    return false;
+                }
+
+                if (!subject) {
+                    alert('Please select an inquiry type.');
+                    return false;
+                }
+
+                if (!message) {
+                    alert('Please enter your message.');
+                    return false;
+                }
+
+                return true;
+            }
+
+            // Form submission with EmailJS
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Validate form
+                if (!validateForm()) {
+                    return;
+                }
+
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+
+                // Disable submit button
+                const submitBtn = contactForm.querySelector('.form-submit');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                // Prepare email template parameters
+                const templateParams = {
+                    to_email: 'shinhwa9516@daum.net',
+                    from_name: name,
+                    from_email: email,
+                    from_phone: phone,
+                    subject: subject,
+                    message: message
+                };
+
+                // Send email via EmailJS
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY)
+                    .then(function(response) {
+                        console.log('SUCCESS!', response.status, response.text);
+
+                        // Show success message
+                        alert('Your inquiry has been sent successfully. We will respond as soon as possible.');
+
+                        // Reset form
+                        contactForm.reset();
+
+                        // Close modal after 2 seconds
+                        setTimeout(() => {
+                            closeModal();
+                        }, 2000);
+                    })
+                    .catch(function(error) {
+                        console.error('FAILED...', error);
+
+                        // Show error message with fallback email
+                        alert('Sending failed. Please try again or email us directly at shinhwa9516@daum.net.');
+                    })
+                    .finally(function() {
+                        // Re-enable submit button
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry';
+                    });
+            });
+        });
+
+    /* ========================================
+       PERSISTENT SCROLL INDICATOR FUNCTIONALITY
+       ======================================== */
+
+    (function() {
+        const heroScroll = document.querySelector('.hero-scroll');
+        if (!heroScroll) return;
+
+        // Get all main sections
+        const sections = Array.from(document.querySelectorAll('.section, .hero'));
+
+        function isAtBottom() {
+            return window.innerHeight + window.scrollY >= document.body.scrollHeight - 100;
+        }
+
+        // Debounce to prevent double-firing from click + touchend
+        let lastScrollTime = 0;
+
+        // Find current section and scroll to next, scroll to page bottom, or back to top
+        function scrollToNextSection(e) {
+            e.preventDefault();
+
+            var now = Date.now();
+            if (now - lastScrollTime < 400) return;
+            lastScrollTime = now;
+
+            // At bottom: scroll back to top
+            if (isAtBottom()) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            const currentScroll = window.scrollY;
+            const viewportHeight = window.innerHeight;
+            const currentPosition = currentScroll + (viewportHeight / 3);
+
+            // Find the next section below current position
+            let nextSection = null;
+            for (let i = 0; i < sections.length; i++) {
+                const section = sections[i];
+                const sectionTop = section.offsetTop;
+
+                if (sectionTop > currentPosition + 100) {
+                    nextSection = section;
+                    break;
+                }
+            }
+
+            if (nextSection) {
+                // Check if this is the last section (no more sections after it)
+                const nextIndex = sections.indexOf(nextSection);
+                const isLastSection = nextIndex === sections.length - 1;
+
+                if (isLastSection) {
+                    // Last section before footer: scroll to the absolute bottom of the page
+                    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+                } else {
+                    nextSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            } else {
+                // No next section found: scroll to the absolute bottom of the page
+                window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+            }
+        }
+
+        // Check if user is near bottom of page
+        function checkScrollPosition() {
+            if (isAtBottom()) {
+                heroScroll.classList.remove('hidden');
+                heroScroll.classList.add('at-bottom');
+            } else {
+                heroScroll.classList.remove('at-bottom');
+            }
+        }
+
+        // Add click and touchend event listeners for mobile compatibility
+        heroScroll.addEventListener('click', scrollToNextSection);
+        heroScroll.addEventListener('touchend', scrollToNextSection, { passive: false });
+
+        // Add scroll event listener (passive for performance)
+        window.addEventListener('scroll', checkScrollPosition, { passive: true });
+
+        // Initial check
+        checkScrollPosition();
+    })();
+
+    </script>
+
+    <!--
+    ============================================================
+    이메일 연동 설정 방법 (EMAIL SETUP INSTRUCTIONS)
+    ============================================================
+    수신 이메일: shinhwa9516@daum.net
+
+    1. https://www.emailjs.com/ 에 접속하여 무료 계정 생성
+
+    2. Email Service 추가:
+       - "Email Services" → "Add New Service" 클릭
+       - "Gmail" 또는 "SMTP" 선택 (Daum 메일 연동 시 SMTP 사용 권장)
+       - SMTP 설정 시:
+         * SMTP Server: smtp.daum.net
+         * Port: 465 (SSL) 또는 587 (TLS)
+         * Username: shinhwa9516@daum.net
+         * Password: Daum 메일 앱 비밀번호
+       - Service ID 복사 → JavaScript의 'YOUR_SERVICE_ID' 부분을 교체
+
+    3. Email Template 생성:
+       - "Email Templates" → "Create New Template" 클릭
+       - To Email: {{to_email}} 또는 직접 shinhwa9516@daum.net 입력
+       - Subject: [홈페이지 문의] {{subject}} - {{from_name}}
+       - Content 예시:
+
+         ========================================
+         신화이엔피 홈페이지 문의
+         ========================================
+
+         보낸이: {{from_name}}
+         이메일: {{from_email}}
+         연락처: {{from_phone}}
+         문의 유형: {{subject}}
+
+         문의 내용:
+         {{message}}
+
+         ========================================
+
+       - Template ID 복사 → JavaScript의 'YOUR_TEMPLATE_ID' 부분을 교체
+
+    4. Public Key 확인:
+       - "Account" 메뉴 → "General" 탭
+       - Public Key 복사 → JavaScript의 'YOUR_PUBLIC_KEY' 부분을 교체
+
+    5. 무료 플랜: 월 200건 전송 가능
+       유료 플랜: 필요 시 업그레이드 가능
+
+    6. 설정 완료 후:
+       - 웹사이트에서 테스트 문의 전송
+       - shinhwa9516@daum.net 에서 이메일 수신 확인
+
+    ============================================================
+    -->
+
+    <!-- Contact Modal -->
+    <div class="contact-modal" id="contactModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name / Company *</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe / SHINHWA E&P Co., Ltd.">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="example@company.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+82-10-1234-5678">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Inquiry Type</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select...</option>
+                        <option value="eco-plant">Eco-Plant Solution</option>
+                        <option value="air-pollution">Air Pollution Control</option>
+                        <option value="engineering">Total Plant & Engineering</option>
+                        <option value="partnership">Partnership</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Please describe your inquiry in detail."></textarea>
+                </div>
+                <button type="submit" class="form-submit">
+                    <i class="fas fa-paper-plane"></i> Send Inquiry
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
