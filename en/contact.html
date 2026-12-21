@@ -116,8 +116,8 @@
         .map-tab:hover{border-color:var(--green-light);color:var(--green);background:var(--white);}
         .map-tab.active{background:var(--green);color:var(--white);border-color:var(--green);box-shadow:0 4px 16px rgba(76,175,80,0.3);}
         .map-container{position:relative;width:100%;height:450px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);background:var(--bg-lighter);}
-        .map-container iframe{width:100%;height:100%;border:none;opacity:0;transition:opacity 0.5s ease;position:absolute;top:0;left:0;}
-        .map-container iframe.active{opacity:1;z-index:1;}
+        .map-container iframe,.map-container .map-frame{width:100%;height:100%;border:none;opacity:0;transition:opacity 0.5s ease;position:absolute;top:0;left:0;}
+        .map-container iframe.active,.map-container .map-frame.active{opacity:1;z-index:1;}
         .map-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-gray);font-size:1rem;z-index:0;}
         .map-loading i{margin-right:8px;animation:spin 1s linear infinite;}
         @keyframes spin{to{transform:rotate(360deg);}}
@@ -549,6 +549,73 @@
         };
 
         let loadedMaps = {};
+        let currentLocation = null;
+
+        /* ============================================
+           MAP PROVIDER
+           카카오 지도 JavaScript 키를 아래에 넣으면 카카오 지도로 표시됩니다.
+           (Kakao Developers > 내 애플리케이션 > 앱 키 > JavaScript 키,
+            플랫폼 > Web 사이트 도메인에 홈페이지 주소 등록 필요)
+           키가 비어 있거나 카카오 지도를 불러오지 못하면 Google 지도로 표시됩니다.
+           ============================================ */
+        const KAKAO_MAP_KEY = '';
+
+        function mapQuery(loc) {
+            return loc.mapUrl.split('/search/')[1];
+        }
+
+        function createGoogleMap(loc) {
+            const iframe = document.createElement('iframe');
+            iframe.className = 'map-frame';
+            iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(mapQuery(loc)) + '&z=16&hl=en&output=embed';
+            iframe.title = loc.name;
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.setAttribute('loading', 'lazy');
+            iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+            return iframe;
+        }
+
+        let kakaoReady = null;
+        function loadKakao() {
+            if (!kakaoReady) {
+                kakaoReady = new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + KAKAO_MAP_KEY + '&autoload=false&libraries=services';
+                    script.onload = () => window.kakao && kakao.maps ? kakao.maps.load(resolve) : reject();
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                });
+            }
+            return kakaoReady;
+        }
+
+        function createKakaoMap(loc, locationKey) {
+            const div = document.createElement('div');
+            div.className = 'map-frame';
+            const useGoogle = () => {
+                const iframe = createGoogleMap(loc);
+                iframe.dataset.location = locationKey;
+                iframe.addEventListener('load', () => showIfCurrent(iframe, locationKey));
+                div.replaceWith(iframe);
+                loadedMaps[locationKey] = iframe;
+            };
+            loadKakao().then(() => {
+                new kakao.maps.services.Geocoder().addressSearch(mapQuery(loc), (result, status) => {
+                    if (status !== kakao.maps.services.Status.OK || !result.length) return useGoogle();
+                    const pos = new kakao.maps.LatLng(result[0].y, result[0].x);
+                    const map = new kakao.maps.Map(div, { center: pos, level: 3 });
+                    new kakao.maps.Marker({ map: map, position: pos });
+                    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+                    showIfCurrent(div, locationKey);
+                    setTimeout(() => { map.relayout(); map.setCenter(pos); }, 0);
+                });
+            }).catch(useGoogle);
+            return div;
+        }
+
+        function showIfCurrent(el, locationKey) {
+            if (currentLocation === locationKey) el.classList.add('active');
+        }
 
 
         /* ============================================
@@ -568,23 +635,17 @@
             locationInfo.classList.remove('visible');
 
             // 네이버 지도는 다른 사이트 안에 넣는 것(iframe)을 막아 두어서 지도가 '차단됨'으로 나옵니다.
-            // 그래서 지도는 키 없이 삽입되는 Google 지도로 보여주고, 네이버 지도는 아래 버튼으로 엽니다.
+            // 그래서 지도는 카카오 지도(키 설정 시) 또는 Google 지도로 보여주고, 네이버 지도는 아래 버튼으로 엽니다.
             fallback.classList.remove('active');
-            container.querySelectorAll('iframe').forEach(iframe => iframe.classList.remove('active'));
+            container.querySelectorAll('.map-frame').forEach(el => el.classList.remove('active'));
 
+            currentLocation = locationKey;
             if (!loadedMaps[locationKey]) {
-                const iframe = document.createElement('iframe');
-                iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(loc.mapUrl.split('/search/')[1]) + '&z=16&hl=en&output=embed';
-                iframe.title = loc.name;
-                iframe.setAttribute('allowfullscreen', '');
-                iframe.setAttribute('loading', 'lazy');
-                iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-                iframe.dataset.location = locationKey;
-                iframe.addEventListener('load', function() {
-                    this.classList.add('active');
-                });
-                container.appendChild(iframe);
-                loadedMaps[locationKey] = iframe;
+                const el = KAKAO_MAP_KEY ? createKakaoMap(loc, locationKey) : createGoogleMap(loc);
+                el.dataset.location = locationKey;
+                if (el.tagName === 'IFRAME') el.addEventListener('load', () => showIfCurrent(el, locationKey));
+                container.appendChild(el);
+                loadedMaps[locationKey] = el;
             } else {
                 loadedMaps[locationKey].classList.add('active');
             }
