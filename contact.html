@@ -926,17 +926,6 @@
             window.addEventListener('scroll', checkScrollPosition, { passive: true });
             checkScrollPosition();
         })();
-
-        /* 설비별 안내 페이지에서 넘어온 경우 문의 유형·내용 미리 채우기 (?type=...&topic=...) */
-        (function() {
-            const q = new URLSearchParams(window.location.search);
-            const sel = document.getElementById('subject');
-            const msg = document.getElementById('message');
-            const type = q.get('type');
-            const topic = (q.get('topic') || '').slice(0, 30);
-            if (sel && type && sel.querySelector('option[value="' + type.replace(/[^a-z-]/g, '') + '"]')) sel.value = type;
-            if (msg && topic && !msg.value) msg.value = '[' + topic + '] 관련 문의드립니다.\n';
-        })();
     </script>
 
 </body>
