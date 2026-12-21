@@ -464,7 +464,7 @@
                         <span id="fallbackAddress">19, Asiad-daero 208beon-gil, Dongnae-gu, Busan, South Korea</span>
                     </div>
                     <a class="map-fallback-btn" id="fallbackLink" href="#" target="_blank" rel="noopener noreferrer">
-                        <i class="fas fa-map-marked-alt"></i> Open in Naver Maps
+                        <i class="fas fa-map-marked-alt"></i> Open in Google Maps
                     </a>
                 </div>
             </div>
@@ -476,7 +476,7 @@
                     <div class="loc-name" id="locName">Head Office (Busan)</div>
                     <div class="loc-address" id="locAddress">19, Asiad-daero 208beon-gil, Dongnae-gu, Busan, South Korea</div>
                     <div class="loc-phone" id="locPhone"><i class="fas fa-phone"></i> 051) 311-9516</div>
-                    <a class="loc-map-link" id="locMapLink" href="https://map.naver.com/p/search/부산광역시 동래구 아시아드대로 208번길 19" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marked-alt"></i> View on Naver Map</a>
+                    <a class="loc-map-link" id="locMapLink" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%95%84%EC%8B%9C%EC%95%84%EB%93%9C%EB%8C%80%EB%A1%9C%20208%EB%B2%88%EA%B8%B8%2019" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marked-alt"></i> View on Google Maps</a>
                 </div>
             </div>
         </div>
@@ -558,7 +558,7 @@
             플랫폼 > Web 사이트 도메인에 홈페이지 주소 등록 필요)
            키가 비어 있거나 카카오 지도를 불러오지 못하면 Google 지도로 표시됩니다.
            ============================================ */
-        const KAKAO_MAP_KEY = '1ef1a0ea3a3759ef680f9122313ac8d5';
+        const KAKAO_MAP_KEY = ''; // 영문 페이지는 Google 지도만 사용
 
         function mapQuery(loc) {
             return loc.mapUrl.split('/search/')[1];
@@ -654,7 +654,7 @@
                 document.getElementById('locName').textContent = loc.name;
                 document.getElementById('locAddress').textContent = loc.address;
                 document.getElementById('locPhone').innerHTML = '<i class="fas fa-phone"></i> ' + loc.phone;
-                document.getElementById('locMapLink').href = loc.mapUrl;
+                document.getElementById('locMapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery(loc));
                 locationInfo.classList.add('visible');
             }, 200);
         }
