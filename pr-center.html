@@ -9,7 +9,7 @@
     <meta property="og:url" content="https://www.shinhwa-enp.com/pr-center.html">
     <meta property="og:site_name" content="신화이엔피">
     <meta property="og:title" content="자료실 | 신화이엔피 (SHINHWA E&amp;P)">
-    <meta property="og:description" content="신화이엔피 자료실. 시공사진, 카탈로그, 회사소개서, 기술자료를 확인하실 수 있습니다.">
+    <meta property="og:description" content="신화이엔피 PR센터. 제품설치사진, 카탈로그, 회사소개서, 기술자료를 확인하실 수 있습니다.">
     <meta property="og:image" content="https://www.shinhwa-enp.com/image/B3.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="image/favicon-64.png">
     <link rel="apple-touch-icon" href="image/favicon-180.png">
     <title>자료실 | 신화이엔피 (SHINHWA E&amp;P)</title>
-    <meta name="description" content="신화이엔피 자료실. 시공사진, 카탈로그, 회사소개서, 기술자료를 확인하실 수 있습니다.">
+    <meta name="description" content="신화이엔피 PR센터. 제품설치사진, 카탈로그, 회사소개서, 기술자료를 확인하실 수 있습니다.">
     <link rel="canonical" href="https://www.shinhwa-enp.com/pr-center.html">
     <link rel="alternate" hreflang="ko" href="https://www.shinhwa-enp.com/pr-center.html">
     <link rel="alternate" hreflang="en" href="https://www.shinhwa-enp.com/en/pr-center.html">
@@ -87,12 +87,6 @@
         .section{padding:64px 40px;background:var(--white);}
         .section-inner{max-width:1400px;margin:0 auto;}
 
-        /* CATEGORY FILTER TABS */
-        .filter-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:50px;}
-        .filter-tab{background:var(--white);color:var(--text-gray);border:2px solid rgba(27,42,74,0.15);padding:12px 28px;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'Noto Sans KR',sans-serif;}
-        .filter-tab:hover{border-color:var(--green-light);color:var(--green);}
-        .filter-tab.active{background:var(--green);color:var(--white);border-color:var(--green);box-shadow:0 4px 16px rgba(76,175,80,0.3);}
-        .filter-tab .count{font-size:0.85rem;opacity:0.8;margin-left:6px;}
 
         /* FILE GRID */
         .file-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
@@ -193,8 +187,6 @@
         /* RESPONSIVE - Tablet */
         @media(max-width:1024px){
             .file-grid{grid-template-columns:repeat(2,1fr);}
-            .filter-tabs{gap:8px;}
-            .filter-tab{padding:10px 20px;font-size:0.9rem;}
         }
 
         /* RESPONSIVE - Mobile */
@@ -225,11 +217,8 @@
             .file-grid{grid-template-columns:1fr;gap:20px;}
             .file-card:hover{transform:scale(1.02);}
             .file-preview{height:150px;}
-            .filter-tabs{overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;padding-bottom:8px;max-width:100%;width:100%;}
             .section{overflow-x:hidden;}
             .section-inner{max-width:100%;overflow-x:hidden;}
-            .filter-tabs::-webkit-scrollbar{height:4px;}
-            .filter-tabs::-webkit-scrollbar-thumb{background:var(--green);border-radius:4px;}
             .footer{padding:50px 20px 30px;}
             .footer-title{font-size:1.6rem;}
             .footer-grid{grid-template-columns:1fr;gap:40px;}
@@ -256,9 +245,6 @@
             .file-meta{font-size:0.8rem;gap:12px;}
             .file-category-badge{font-size:0.75rem;padding:4px 12px;}
             .file-download-btn{padding:10px 20px;font-size:0.85rem;}
-            .filter-tabs{gap:8px;padding-bottom:10px;}
-            .filter-tab{padding:8px 18px;font-size:0.85rem;}
-            .filter-tab .count{font-size:0.8rem;}
             .footer{padding:40px 16px 24px;}
             .footer-title{font-size:1.4rem;margin-bottom:40px;}
             .footer-grid{gap:30px;margin-bottom:30px;}
@@ -271,7 +257,6 @@
             .footer-bottom{font-size:0.8rem;}
             .lightbox{padding:20px;}
             .lightbox-close{top:-30px;font-size:1.5rem;width:30px;height:30px;}
-            .filter-tab{min-height:44px;display:flex;align-items:center;}
             .footer-inner{max-width:100%;overflow-x:hidden;}
             .footer-hq .contact-info span{flex-wrap:wrap;word-break:break-all;}
             .factory-item span{word-break:break-all;}
@@ -319,7 +304,7 @@
         <!-- Hero content -->
         <div class="hero-inner">
             <h1 class="fade-in"><span>PR Center</span></h1>
-            <p class="fade-in">회사소개서, 시공사진, 기술자료 등을 다운로드 하실 수 있습니다.</p>
+            <p class="fade-in">현장에 설치한 제품 사진과 카탈로그, 회사소개서, 기술자료를 확인하실 수 있습니다.</p>
         </div>
     </section>
 
@@ -331,25 +316,57 @@
         </a>
     </div>
 
-    <!-- Resources Section -->
-    <section class="section">
-        <div class="section-inner">
-            <!-- Category Filter Tabs -->
-            <a class="gal-banner fade-in" href="gallery.html"><img src="image/gallery/g35_0_t.webp" alt="" width="747" height="560"><span><strong>제품설치사진</strong><em>토양정화 시설, 집진기, 흡착탑 등 현장 설치 사진을 분류별로 볼 수 있습니다.</em><b>사진 보기 <i class="fas fa-arrow-right"></i></b></span></a>
-            <div class="filter-tabs fade-in">
-                <button class="filter-tab active" data-category="시공사진">시공사진 <span class="count" id="count-photos">(0)</span></button>
-                <button class="filter-tab" data-category="카탈로그">카탈로그 <span class="count" id="count-catalog">(0)</span></button>
-                <button class="filter-tab" data-category="회사소개서">회사소개서 <span class="count" id="count-manual">(0)</span></button>
-                <button class="filter-tab" data-category="기술자료">기술자료 <span class="count" id="count-tech">(0)</span></button>
-                <button class="filter-tab" data-category="all">전체 <span class="count" id="count-all">(0)</span></button>
-            </div>
-
-            <!-- File Grid -->
-            <div class="file-grid fade-in" id="file-list">
+    <!-- Installation Photos (top row) + Resources (bottom row) -->
+    <main class="catalog" id="gallery">
+        <div class="pr-tabs"><div class="pr-rows">
+            <div class="cat-tabs" id="galTabs" role="group" aria-label="제품설치사진"><span class="tl">제품설치사진</span><button type="button" data-c="0" class=on>토양정화 10</button><button type="button" data-c="1">집진기 13</button><button type="button" data-c="2">흡착탑·스크러버 7</button><button type="button" data-c="3">수처리·쇼트룸·건조로·기타 6</button><button type="button" data-c="all">전체 36</button></div>
+            <div class="cat-tabs" id="fileTabs" role="group" aria-label="자료실"><span class="tl">자료실</span><button type="button" data-category="카탈로그">카탈로그 <span id="count-catalog">3</span></button><button type="button" data-category="회사소개서">회사소개서 <span id="count-manual">1</span></button><button type="button" data-category="기술자료">기술자료 <span id="count-tech">1</span></button><button type="button" data-category="all">전체 <span id="count-all">5</span></button></div>
+        </div></div>
+        <div class="cat" id="galPanel"><div class="cat-grid" id="galGrid">
+            <a class="cat-card" href="#photo0" id="c-photo0" data-c="1" hidden data-i='[["image/gallery/g00_0.webp",720,960],["image/gallery/g00_1.webp",720,960]]'><span class="pic"><img src="image/gallery/g00_0_t.webp" alt="링필터 400CMM" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>링필터 400CMM</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo1" id="c-photo1" data-c="0" data-i='[["image/gallery/g01_2.webp",916,688],["image/gallery/g01_3.webp",888,664],["image/gallery/g01_0.webp",960,720],["image/gallery/g01_1.webp",960,720]]'><span class="pic"><img src="image/gallery/g01_2_t.webp" alt="토양세척설비 20㎥/hr 제작·설치" width="747" height="560" loading="lazy"><b>사진 4장</b></span><span class="tx"><strong>토양세척설비 20㎥/hr 제작·설치</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo2" id="c-photo2" data-c="3" hidden data-i='[["image/gallery/g02_0.webp",960,720]]'><span class="pic"><img src="image/gallery/g02_0_t.webp" alt="필터프레스 제작" width="747" height="560" loading="lazy"><b>사진 1장</b></span><span class="tx"><strong>필터프레스 제작</strong><span>수처리·쇼트룸·건조로·기타</span></span></a>
+            <a class="cat-card" href="#photo36" id="c-photo36" data-c="2" hidden data-i='[["image/gallery/g36_0.webp",1200,1600],["image/gallery/g36_1.webp",1600,1200],["image/gallery/g36_2.webp",1600,1200]]'><span class="pic"><img src="image/gallery/g36_0_t.webp" alt="SUS304 스크러버 800CMM (기존 A/C TOWER 추가설치)" width="747" height="560" loading="lazy"><b>사진 3장</b></span><span class="tx"><strong>SUS304 스크러버 800CMM <br>(기존 A/C TOWER 추가설치)</strong><span>흡착탑·스크러버</span></span></a>
+            <a class="cat-card" href="#photo3" id="c-photo3" data-c="2" hidden data-i='[["image/gallery/g03_0.webp",960,720],["image/gallery/g03_1.webp",720,960],["image/gallery/g03_2.webp",720,960]]'><span class="pic"><img src="image/gallery/g03_0_t.webp" alt="흡착탑(A/C Tower) 340CMM" width="747" height="560" loading="lazy"><b>사진 3장</b></span><span class="tx"><strong>흡착탑(A/C Tower) 340CMM</strong><span>흡착탑·스크러버</span></span></a>
+            <a class="cat-card" href="#photo35" id="c-photo35" data-c="0" data-i='[["image/gallery/g35_0.webp",1600,1200],["image/gallery/g35_1.webp",1600,1200],["image/gallery/g35_2.webp",1600,1200],["image/gallery/g35_3.webp",1600,1200]]'><span class="pic"><img src="image/gallery/g35_0_t.webp" alt="저온 토양열탈착설비 (KILN) 현장 설치 01" width="747" height="560" loading="lazy"><b>사진 4장</b></span><span class="tx"><strong>저온 토양열탈착설비 (KILN) 현장 설치 01</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo5" id="c-photo5" data-c="0" data-i='[["image/gallery/g05_0.webp",1280,960]]'><span class="pic"><img src="image/gallery/g05_0_t.webp" alt="토양세척설비 10㎥/hr 제작·설치" width="747" height="560" loading="lazy"><b>사진 1장</b></span><span class="tx"><strong>토양세척설비 10㎥/hr 제작·설치</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo6" id="c-photo6" data-c="2" hidden data-i='[["image/gallery/g06_0.webp",895,997]]'><span class="pic"><img src="image/gallery/g06_0_t.webp" alt="스크러버 450CMM + 사이클론 450CMM 제작·설치" width="747" height="560" loading="lazy"><b>사진 1장</b></span><span class="tx"><strong>스크러버 450CMM <br>+ 사이클론 450CMM 제작·설치</strong><span>흡착탑·스크러버</span></span></a>
+            <a class="cat-card" href="#photo7" id="c-photo7" data-c="1" hidden data-i='[["image/gallery/g07_0.webp",1400,1050],["image/gallery/g07_1.webp",1400,1050]]'><span class="pic"><img src="image/gallery/g07_0_t.webp" alt="링필터 500CMM × 2기 + 터치스크린 인버터" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>링필터 500CMM × 2기 + 터치스크린 인버터</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo8" id="c-photo8" data-c="1" hidden data-i='[["image/gallery/g08_0.webp",1400,1050],["image/gallery/g08_1.webp",1400,1050],["image/gallery/g08_2.webp",1050,1400]]'><span class="pic"><img src="image/gallery/g08_0_t.webp" alt="링필터 500CMM × 3기 + 통신 인버터" width="747" height="560" loading="lazy"><b>사진 3장</b></span><span class="tx"><strong>링필터 500CMM × 3기 + 통신 인버터</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo9" id="c-photo9" data-c="3" hidden data-i='[["image/gallery/g09_0.webp",1400,1050],["image/gallery/g09_1.webp",1400,1050]]'><span class="pic"><img src="image/gallery/g09_0_t.webp" alt="건조기·도장시설·집진기 제작" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>건조기·도장시설·집진기 제작</strong><span>수처리·쇼트룸·건조로·기타</span></span></a>
+            <a class="cat-card" href="#photo10" id="c-photo10" data-c="1" hidden data-i='[["image/gallery/g10_0.webp",540,960],["image/gallery/g10_1.webp",540,960],["image/gallery/g10_2.webp",960,540],["image/gallery/g10_3.webp",960,540]]'><span class="pic"><img src="image/gallery/g10_0_t.webp" alt="백필터 140CMM 신규 설치 및 맞춤 후드" width="747" height="560" loading="lazy"><b>사진 4장</b></span><span class="tx"><strong>백필터 140CMM 신규 설치 및 맞춤 후드</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo11" id="c-photo11" data-c="2" hidden data-i='[["image/gallery/g11_0.webp",1400,840],["image/gallery/g11_1.webp",840,1400],["image/gallery/g11_2.webp",1400,840],["image/gallery/g11_3.webp",1400,840],["image/gallery/g11_4.webp",1400,840]]'><span class="pic"><img src="image/gallery/g11_0_t.webp" alt="건옥 후드 연결 흡착탑·링필터 500CMM × 2기" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>건옥 후드 연결 흡착탑·링필터 500CMM × 2기</strong><span>흡착탑·스크러버</span></span></a>
+            <a class="cat-card" href="#photo12" id="c-photo12" data-c="3" hidden data-i='[["image/gallery/g12_0.webp",1280,960],["image/gallery/g12_1.webp",960,1280]]'><span class="pic"><img src="image/gallery/g12_0_t.webp" alt="쇼트룸·쇼트기계·링필터 330CMM" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>쇼트룸·쇼트기계·링필터 330CMM</strong><span>수처리·쇼트룸·건조로·기타</span></span></a>
+            <a class="cat-card" href="#photo13" id="c-photo13" data-c="1" hidden data-i='[["image/gallery/g13_0.webp",1280,960],["image/gallery/g13_1.webp",960,1280],["image/gallery/g13_2.webp",1280,960],["image/gallery/g13_3.webp",1280,960],["image/gallery/g13_4.webp",1280,960]]'><span class="pic"><img src="image/gallery/g13_0_t.webp" alt="건옥 후드 연결 백필터 200CMM (셰이킹 타입)" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>건옥 후드 연결 백필터 200CMM (셰이킹 타입)</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo32" id="c-photo32" data-c="0" data-i='[["image/gallery/g32_0.webp",1280,960],["image/gallery/g32_1.webp",1280,960],["image/gallery/g32_2.webp",1280,960],["image/gallery/g32_3.webp",1280,960],["image/gallery/g32_4.webp",1280,960]]'><span class="pic"><img src="image/gallery/g32_0_t.webp" alt="저온 토양열탈착설비 (KILN) 현장 설치 02" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>저온 토양열탈착설비 (KILN) 현장 설치 02</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo15" id="c-photo15" data-c="1" hidden data-i='[["image/gallery/g15_0.webp",1280,960],["image/gallery/g15_1.webp",960,1280],["image/gallery/g15_2.webp",1280,960],["image/gallery/g15_3.webp",1280,960],["image/gallery/g15_4.webp",1280,960]]'><span class="pic"><img src="image/gallery/g15_0_t.webp" alt="건옥 후드 연결 링필터 250CMM" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>건옥 후드 연결 링필터 250CMM</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo16" id="c-photo16" data-c="1" hidden data-i='[["image/gallery/g16_0.webp",960,1280],["image/gallery/g16_1.webp",960,1280],["image/gallery/g16_2.webp",960,1280],["image/gallery/g16_3.webp",1280,960],["image/gallery/g16_4.webp",1280,960]]'><span class="pic"><img src="image/gallery/g16_0_t.webp" alt="쇼트기계 연결 링필터 120CMM · 건옥 후드 연결 400CMM" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>쇼트기계 연결 링필터 120CMM · 건옥 후드 연결 400CMM</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo17" id="c-photo17" data-c="3" hidden data-i='[["image/gallery/g17_0.webp",1400,1050],["image/gallery/g17_1.webp",1400,840]]'><span class="pic"><img src="image/gallery/g17_0_t.webp" alt="창고(120㎡) 골조·외벽·펜스 공사" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>창고(120㎡) 골조·외벽·펜스 공사</strong><span>수처리·쇼트룸·건조로·기타</span></span></a>
+            <a class="cat-card" href="#photo18" id="c-photo18" data-c="2" hidden data-i='[["image/gallery/g18_0.webp",840,1400],["image/gallery/g18_1.webp",840,1400],["image/gallery/g18_2.webp",840,1400],["image/gallery/g18_3.webp",1400,840],["image/gallery/g18_4.webp",1400,840]]'><span class="pic"><img src="image/gallery/g18_0_t.webp" alt="건옥 후드 연결 SUS304 스크러버 1000CMM · 800CMM" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>건옥 후드 연결 SUS304 스크러버 1000CMM · 800CMM</strong><span>흡착탑·스크러버</span></span></a>
+            <a class="cat-card" href="#photo19" id="c-photo19" data-c="2" hidden data-i='[["image/gallery/g19_0.webp",840,1400],["image/gallery/g19_1.webp",1400,840]]'><span class="pic"><img src="image/gallery/g19_0_t.webp" alt="건옥 후드 연결 흡착탑 300CMM" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>건옥 후드 연결 흡착탑 300CMM</strong><span>흡착탑·스크러버</span></span></a>
+            <a class="cat-card" href="#photo20" id="c-photo20" data-c="1" hidden data-i='[["image/gallery/g20_0.webp",960,1280],["image/gallery/g20_1.webp",1280,960],["image/gallery/g20_2.webp",960,1280],["image/gallery/g20_3.webp",1280,960],["image/gallery/g20_4.webp",1280,960]]'><span class="pic"><img src="image/gallery/g20_0_t.webp" alt="건옥 후드 연결 링필터 200CMM · 400CMM" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>건옥 후드 연결 링필터 200CMM · 400CMM</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo21" id="c-photo21" data-c="1" hidden data-i='[["image/gallery/g21_0.webp",960,1280]]'><span class="pic"><img src="image/gallery/g21_0_t.webp" alt="포터블 링필터 60CMM" width="747" height="560" loading="lazy"><b>사진 1장</b></span><span class="tx"><strong>포터블 링필터 60CMM</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo14" id="c-photo14" data-c="0" data-i='[["image/gallery/g14_0.webp",1400,840],["image/gallery/g14_1.webp",1400,840],["image/gallery/g14_2.webp",1400,840]]'><span class="pic"><img src="image/gallery/g14_0_t.webp" alt="열탈착 시설 이전 설치공사" width="747" height="560" loading="lazy"><b>사진 3장</b></span><span class="tx"><strong>열탈착 시설 이전 설치공사</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo23" id="c-photo23" data-c="2" hidden data-i='[["image/gallery/g23_0.webp",1280,960],["image/gallery/g23_1.webp",1280,960],["image/gallery/g23_2.webp",1280,960],["image/gallery/g23_3.webp",1280,960]]'><span class="pic"><img src="image/gallery/g23_0_t.webp" alt="활성탄 흡착탑 200CMM 2식 (국소배기시설)" width="747" height="560" loading="lazy"><b>사진 4장</b></span><span class="tx"><strong>활성탄 흡착탑 200CMM 2식 (국소배기시설)</strong><span>흡착탑·스크러버</span></span></a>
+            <a class="cat-card" href="#photo4" id="c-photo4" data-c="0" data-i='[["image/gallery/g04_0.webp",1400,1050],["image/gallery/g04_1.webp",1400,1050],["image/gallery/g04_2.webp",1400,1050]]'><span class="pic"><img src="image/gallery/g04_0_t.webp" alt="열탈착 후단설비 제작·설치" width="747" height="560" loading="lazy"><b>사진 3장</b></span><span class="tx"><strong>열탈착 후단설비 제작·설치</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo25" id="c-photo25" data-c="1" hidden data-i='[["image/gallery/g25_0.webp",1280,960],["image/gallery/g25_1.webp",960,1280],["image/gallery/g25_2.webp",960,1280],["image/gallery/g25_3.webp",1280,960]]'><span class="pic"><img src="image/gallery/g25_0_t.webp" alt="포터블 링필터 80CMM 5식" width="747" height="560" loading="lazy"><b>사진 4장</b></span><span class="tx"><strong>포터블 링필터 80CMM 5식</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo22" id="c-photo22" data-c="0" data-i='[["image/gallery/g22_0.webp",1280,960],["image/gallery/g22_1.webp",960,1280],["image/gallery/g22_2.webp",960,1280]]'><span class="pic"><img src="image/gallery/g22_0_t.webp" alt="진동 선별기" width="747" height="560" loading="lazy"><b>사진 3장</b></span><span class="tx"><strong>진동 선별기</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo24" id="c-photo24" data-c="0" data-i='[["image/gallery/g24_0.webp",1280,960],["image/gallery/g24_1.webp",1280,960],["image/gallery/g24_2.webp",1280,960]]'><span class="pic"><img src="image/gallery/g24_0_t.webp" alt="토양복원시설 용출·약품공급 설비, 하이드로사이클론" width="747" height="560" loading="lazy"><b>사진 3장</b></span><span class="tx"><strong>토양복원시설 용출·약품공급 설비, 하이드로사이클론</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo28" id="c-photo28" data-c="3" hidden data-i='[["image/gallery/g28_0.webp",1400,1050],["image/gallery/g28_1.webp",1400,1050],["image/gallery/g28_2.webp",1400,1050],["image/gallery/g28_3.webp",1400,1050],["image/gallery/g28_4.webp",1400,1050]]'><span class="pic"><img src="image/gallery/g28_0_t.webp" alt="폐수처리시설 제작·설치" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>폐수처리시설 제작·설치</strong><span>수처리·쇼트룸·건조로·기타</span></span></a>
+            <a class="cat-card" href="#photo29" id="c-photo29" data-c="3" hidden data-i='[["image/gallery/g29_0.webp",1280,960],["image/gallery/g29_1.webp",1280,960],["image/gallery/g29_2.webp",1280,960],["image/gallery/g29_3.webp",1280,960],["image/gallery/g29_4.webp",1280,960]]'><span class="pic"><img src="image/gallery/g29_0_t.webp" alt="소각배기시설 제작·설치" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>소각배기시설 제작·설치</strong><span>수처리·쇼트룸·건조로·기타</span></span></a>
+            <a class="cat-card" href="#photo30" id="c-photo30" data-c="1" hidden data-i='[["image/gallery/g30_0.webp",1280,960],["image/gallery/g30_1.webp",960,1280],["image/gallery/g30_2.webp",960,1280],["image/gallery/g30_3.webp",1280,960],["image/gallery/g30_4.webp",960,1280]]'><span class="pic"><img src="image/gallery/g30_0_t.webp" alt="링필터 300CMM + 스크러버 300CMM" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>링필터 300CMM + 스크러버 300CMM</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo31" id="c-photo31" data-c="1" hidden data-i='[["image/gallery/g31_0.webp",960,1280],["image/gallery/g31_1.webp",960,1280],["image/gallery/g31_2.webp",960,1280],["image/gallery/g31_3.webp",1280,960],["image/gallery/g31_4.webp",1280,960]]'><span class="pic"><img src="image/gallery/g31_0_t.webp" alt="링필터 200CMM (출고 전 시운전)" width="747" height="560" loading="lazy"><b>사진 5장</b></span><span class="tx"><strong>링필터 200CMM (출고 전 시운전)</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo26" id="c-photo26" data-c="0" data-i='[["image/gallery/g26_0.webp",1280,960],["image/gallery/g26_1.webp",1280,960],["image/gallery/g26_2.webp",1280,960],["image/gallery/g26_3.webp",1280,960]]'><span class="pic"><img src="image/gallery/g26_0_t.webp" alt="선별시설 제작·설치" width="747" height="560" loading="lazy"><b>사진 4장</b></span><span class="tx"><strong>선별시설 제작·설치</strong><span>토양정화</span></span></a>
+            <a class="cat-card" href="#photo34" id="c-photo34" data-c="1" hidden data-i='[["image/gallery/g34_0.webp",1400,1050],["image/gallery/g34_1.webp",1050,1400]]'><span class="pic"><img src="image/gallery/g34_0_t.webp" alt="링필터 200CMM (플라즈마 흄 집진)" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>링필터 200CMM (플라즈마 흄 집진)</strong><span>집진기</span></span></a>
+            <a class="cat-card" href="#photo27" id="c-photo27" data-c="0" data-i='[["image/gallery/g27_0.webp",1280,960],["image/gallery/g27_1.webp",1280,960]]'><span class="pic"><img src="image/gallery/g27_0_t.webp" alt="토양선별기 제작·설치" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>토양선별기 제작·설치</strong><span>토양정화</span></span></a>
+        </div></div>
+        <div class="cat" id="filePanel" hidden>
+            <div class="file-grid" id="file-list">
                 <div class="loading">파일을 불러오는 중...</div>
             </div>
         </div>
-    </section>
+    </main>
+    <dialog id="viewer" class="cat-dialog" aria-labelledby="viewName"><div class="dh"><h3 id="viewName"></h3><button type="button" class="x" aria-label="닫기"><i class="fas fa-times"></i></button></div><div class="st" id="viewStrip" tabindex="0"></div><div class="ft"><button type="button" class="x" id="viewPrev" aria-label="이전 사진"><i class="fas fa-chevron-left"></i></button><span id="viewCount"></span><button type="button" class="x" id="viewNext" aria-label="다음 사진"><i class="fas fa-chevron-right"></i></button></div></dialog>
 
     <!-- Lightbox Modal for Image Preview -->
     <div class="lightbox" id="lightbox">
@@ -437,7 +454,7 @@
         const GOOGLE_API_KEY = 'AIzaSyA8H_OGcM0ol1aN9DXm3KH_uB1QY8Wl2OQ';             // 예: 'AIzaSyAaBbCcDdEeFfGgHhIiJjKkLlMm'
 
         let allFiles = [];
-        let currentCategory = '시공사진';
+        let currentCategory = 'all';
 
         /* Mobile Toggle */
         const mobileToggle = document.getElementById('mobileToggle');
@@ -564,11 +581,10 @@
                 }
             });
 
-            document.getElementById('count-all').textContent = `(${counts['all']})`;
-            document.getElementById('count-manual').textContent = `(${counts['회사소개서']})`;
-            document.getElementById('count-photos').textContent = `(${counts['시공사진']})`;
-            document.getElementById('count-tech').textContent = `(${counts['기술자료']})`;
-            document.getElementById('count-catalog').textContent = `(${counts['카탈로그']})`;
+            document.getElementById('count-all').textContent = `${counts['all']}`;
+            document.getElementById('count-manual').textContent = `${counts['회사소개서']}`;
+            document.getElementById('count-tech').textContent = `${counts['기술자료']}`;
+            document.getElementById('count-catalog').textContent = `${counts['카탈로그']}`;
         }
 
         /* Load files from Google Drive */
@@ -600,7 +616,7 @@
                         ...file,
                         category: detectCategory(file.name),
                         displayName: cleanFilename(file.name)
-                    }));
+                    })).filter(file => file.category !== '시공사진');
 
                     updateCategoryCounts(allFiles);
                     renderFiles(currentCategory === 'all' ? allFiles : allFiles.filter(file => file.category === currentCategory));
@@ -671,10 +687,9 @@
             currentCategory = category;
 
             // Update active tab
-            document.querySelectorAll('.filter-tab').forEach(tab => {
-                tab.classList.remove('active');
+            document.querySelectorAll('#fileTabs button').forEach(tab => {
+                tab.classList.toggle('on', tab.dataset.category === category);
             });
-            event.target.closest('.filter-tab').classList.add('active');
 
             // Filter and render
             const filtered = category === 'all'
@@ -705,7 +720,7 @@
         });
 
         /* Category filter tab event listeners */
-        document.querySelectorAll('.filter-tab').forEach(tab => {
+        document.querySelectorAll('#fileTabs button').forEach(tab => {
             tab.addEventListener('click', (e) => {
                 const category = tab.getAttribute('data-category');
                 filterFiles(category);
@@ -742,7 +757,7 @@
             const heroScroll = document.querySelector('.hero-scroll');
             if (!heroScroll) return;
 
-            const sections = Array.from(document.querySelectorAll('.section, .pr-center-hero, .footer'));
+            const sections = Array.from(document.querySelectorAll('.catalog, .pr-center-hero, .footer'));
             let lastScrollTime = 0;
 
             function isAtBottom() {
@@ -793,6 +808,7 @@
         })();
     </script>
 
+<script src="js/catalog.js"></script>
 </body>
 </html>
 

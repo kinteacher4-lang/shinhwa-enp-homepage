@@ -65,10 +65,20 @@
         var pos = function () { return Math.round(strip.scrollLeft / (strip.clientWidth || 1)); };
         var count = function () { $('viewCount').textContent = (pos() + 1) + ' / ' + total; };
         var go = function (d) { strip.scrollTo({ left: (pos() + d) * strip.clientWidth, behavior: 'smooth' }); };
-        var cards = document.querySelectorAll('.cat-card');
+        var cards = document.querySelectorAll('.cat-card'), fileTabs = $('fileTabs');
         var filter = function (c) {
             $('galTabs').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.c === c); });
             cards.forEach(function (a) { a.hidden = c !== 'all' && a.dataset.c !== c; });
+            if (fileTabs) {
+                fileTabs.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); });
+                $('galPanel').hidden = false;
+                $('filePanel').hidden = true;
+            }
+        };
+        // 목록을 내려 보던 중에 메뉴를 바꾸면 새 목록의 처음부터 보이게 한다
+        var toTop = function () {
+            var m = $('gallery');
+            if (m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: 'instant' });
         };
         var showPhotos = function (a) {
             var title = a.querySelector('strong').textContent, list = JSON.parse(a.dataset.i);
@@ -88,7 +98,17 @@
         };
         $('galTabs').addEventListener('click', function (e) {
             var b = e.target.closest('button');
-            if (b) filter(b.dataset.c);
+            if (!b) return;
+            filter(b.dataset.c);
+            toTop();
+        });
+        // PR Center: 아랫줄(자료실) 버튼을 누르면 설치사진 대신 자료 목록을 보여 준다
+        if (fileTabs) fileTabs.addEventListener('click', function (e) {
+            if (!e.target.closest('button')) return;
+            $('galTabs').querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); });
+            $('galPanel').hidden = true;
+            $('filePanel').hidden = false;
+            toTop();
         });
         cards.forEach(function (a) {
             a.addEventListener('click', function (e) {
