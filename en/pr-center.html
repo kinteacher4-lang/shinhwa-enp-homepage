@@ -9,7 +9,7 @@
     <meta property="og:url" content="https://www.shinhwa-enp.com/en/pr-center.html">
     <meta property="og:site_name" content="SHINHWA E&amp;P">
     <meta property="og:title" content="PR Center | SHINHWA E&amp;P">
-    <meta property="og:description" content="SHINHWA E&amp;P PR Center: project photos, catalogs, company profile and technical documents.">
+    <meta property="og:description" content="SHINHWA E&amp;P PR Center: installation photos, catalogs, company profile and technical documents.">
     <meta property="og:image" content="https://www.shinhwa-enp.com/image/B3.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="../image/favicon-64.png">
     <link rel="apple-touch-icon" href="../image/favicon-180.png">
     <title>PR Center | SHINHWA E&amp;P</title>
-    <meta name="description" content="SHINHWA E&amp;P PR Center: project photos, catalogs, company profile and technical documents.">
+    <meta name="description" content="SHINHWA E&amp;P PR Center: installation photos, catalogs, company profile and technical documents.">
     <link rel="canonical" href="https://www.shinhwa-enp.com/en/pr-center.html">
     <link rel="alternate" hreflang="ko" href="https://www.shinhwa-enp.com/pr-center.html">
     <link rel="alternate" hreflang="en" href="https://www.shinhwa-enp.com/en/pr-center.html">
@@ -87,12 +87,6 @@
         .section{padding:64px 40px;background:var(--white);}
         .section-inner{max-width:1400px;margin:0 auto;}
 
-        /* CATEGORY FILTER TABS */
-        .filter-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:50px;}
-        .filter-tab{background:var(--white);color:var(--text-gray);border:2px solid rgba(27,42,74,0.15);padding:12px 28px;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'Inter',sans-serif;}
-        .filter-tab:hover{border-color:var(--green-light);color:var(--green);}
-        .filter-tab.active{background:var(--green);color:var(--white);border-color:var(--green);box-shadow:0 4px 16px rgba(76,175,80,0.3);}
-        .filter-tab .count{font-size:0.85rem;opacity:0.8;margin-left:6px;}
 
         /* FILE GRID */
         .file-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
@@ -192,8 +186,6 @@
         /* RESPONSIVE - Tablet */
         @media(max-width:1024px){
             .file-grid{grid-template-columns:repeat(2,1fr);}
-            .filter-tabs{gap:8px;}
-            .filter-tab{padding:10px 20px;font-size:0.9rem;}
         }
 
         /* RESPONSIVE - Mobile */
@@ -220,11 +212,8 @@
             .file-grid{grid-template-columns:1fr;gap:20px;}
             .file-card:hover{transform:scale(1.02);}
             .file-preview{height:150px;}
-            .filter-tabs{overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;padding-bottom:8px;max-width:100%;width:100%;}
             .section{overflow-x:hidden;}
             .section-inner{max-width:100%;overflow-x:hidden;}
-            .filter-tabs::-webkit-scrollbar{height:4px;}
-            .filter-tabs::-webkit-scrollbar-thumb{background:var(--green);border-radius:4px;}
             .footer{padding:50px 20px 30px;}
             .footer-title{font-size:1.6rem;}
             .footer-grid{grid-template-columns:1fr;gap:40px;}
@@ -253,9 +242,6 @@
             .file-meta{font-size:0.8rem;gap:12px;}
             .file-category-badge{font-size:0.75rem;padding:4px 12px;}
             .file-download-btn{padding:10px 20px;font-size:0.85rem;}
-            .filter-tabs{gap:8px;padding-bottom:10px;}
-            .filter-tab{padding:8px 18px;font-size:0.85rem;}
-            .filter-tab .count{font-size:0.8rem;}
             .footer{padding:40px 16px 24px;}
             .footer-title{font-size:1.4rem;margin-bottom:40px;}
             .footer-grid{gap:30px;margin-bottom:30px;}
@@ -268,7 +254,6 @@
             .footer-bottom{font-size:0.8rem;}
             .lightbox{padding:20px;}
             .lightbox-close{top:-30px;font-size:1.5rem;width:30px;height:30px;}
-            .filter-tab{min-height:44px;display:flex;align-items:center;}
             .footer-inner{max-width:100%;overflow-x:hidden;}
             .footer-hq .contact-info span{flex-wrap:wrap;word-break:break-all;}
             .factory-item span{word-break:break-all;}
@@ -313,7 +298,7 @@
         <div class="pr-center-bg-overlay"></div>
         <div class="hero-inner">
             <h1 class="fade-in"><span>PR Center</span></h1>
-            <p class="fade-in">Download company profiles, project photos, technical documents, and more.</p>
+            <p class="fade-in">Browse our on-site installation photos, catalogs, company profile and technical documents.</p>
         </div>
     </section>
 
@@ -325,25 +310,57 @@
         </a>
     </div>
 
-    <!-- Resources Section -->
-    <section class="section">
-        <div class="section-inner">
-            <!-- Category Filter Tabs -->
-            <a class="gal-banner fade-in" href="gallery.html"><img src="../image/gallery/g35_0_t.webp" alt="" width="747" height="560"><span><strong>Installation Gallery</strong><em>Browse on-site photos of soil remediation plants, dust collectors and A/C towers by category.</em><b>View Photos <i class="fas fa-arrow-right"></i></b></span></a>
-            <div class="filter-tabs fade-in">
-                <button class="filter-tab active" data-category="Project Photos">Project Photos <span class="count" id="count-photos">(0)</span></button>
-                <button class="filter-tab" data-category="Catalog">Catalog <span class="count" id="count-catalog">(0)</span></button>
-                <button class="filter-tab" data-category="Company Profile">Company Profile <span class="count" id="count-manual">(0)</span></button>
-                <button class="filter-tab" data-category="Technical Docs">Technical Docs <span class="count" id="count-tech">(0)</span></button>
-                <button class="filter-tab" data-category="all">All <span class="count" id="count-all">(0)</span></button>
-            </div>
-
-            <!-- File Grid -->
-            <div class="file-grid fade-in" id="file-list">
+    <!-- Installation Photos (top row) + Resources (bottom row) -->
+    <main class="catalog" id="gallery">
+        <div class="pr-tabs"><div class="pr-rows">
+            <div class="cat-tabs" id="galTabs" role="group" aria-label="Installations"><span class="tl">Installations</span><button type="button" data-c="0" class=on>Soil Remediation 10</button><button type="button" data-c="1">Dust Collectors 13</button><button type="button" data-c="2">A/C Towers &amp; Scrubbers 7</button><button type="button" data-c="3">Water, Shot Room, Dryer &amp; Others 6</button><button type="button" data-c="all">All 36</button></div>
+            <div class="cat-tabs" id="fileTabs" role="group" aria-label="Resources"><span class="tl">Resources</span><button type="button" data-category="Catalog">Catalog <span id="count-catalog"></span></button><button type="button" data-category="Company Profile">Company Profile <span id="count-manual"></span></button><button type="button" data-category="Technical Docs">Technical Docs <span id="count-tech"></span></button><button type="button" data-category="all">All <span id="count-all"></span></button></div>
+        </div></div>
+        <div class="cat" id="galPanel"><div class="cat-grid" id="galGrid">
+            <a class="cat-card" href="#photo0" id="c-photo0" data-c="1" hidden data-i='[["../image/gallery/g00_0.webp",720,960],["../image/gallery/g00_1.webp",720,960]]'><span class="pic"><img src="../image/gallery/g00_0_t.webp" alt="Ring Filter 400CMM" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>Ring Filter 400CMM</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo1" id="c-photo1" data-c="0" data-i='[["../image/gallery/g01_2.webp",916,688],["../image/gallery/g01_3.webp",888,664],["../image/gallery/g01_0.webp",960,720],["../image/gallery/g01_1.webp",960,720]]'><span class="pic"><img src="../image/gallery/g01_2_t.webp" alt="Soil Washing System 20㎥/hr, Build &amp; Installation" width="747" height="560" loading="lazy"><b>4 photos</b></span><span class="tx"><strong>Soil Washing System 20㎥/hr, Build &amp; Installation</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo2" id="c-photo2" data-c="3" hidden data-i='[["../image/gallery/g02_0.webp",960,720]]'><span class="pic"><img src="../image/gallery/g02_0_t.webp" alt="Filter Press Fabrication" width="747" height="560" loading="lazy"><b>1 photo</b></span><span class="tx"><strong>Filter Press Fabrication</strong><span>Water, Shot Room, Dryer &amp; Others</span></span></a>
+            <a class="cat-card" href="#photo36" id="c-photo36" data-c="2" hidden data-i='[["../image/gallery/g36_0.webp",1200,1600],["../image/gallery/g36_1.webp",1600,1200],["../image/gallery/g36_2.webp",1600,1200]]'><span class="pic"><img src="../image/gallery/g36_0_t.webp" alt="SUS304 Scrubber 800CMM (Added to Existing A/C Tower)" width="747" height="560" loading="lazy"><b>3 photos</b></span><span class="tx"><strong>SUS304 Scrubber 800CMM <br>(Added to Existing A/C Tower)</strong><span>A/C Towers &amp; Scrubbers</span></span></a>
+            <a class="cat-card" href="#photo3" id="c-photo3" data-c="2" hidden data-i='[["../image/gallery/g03_0.webp",960,720],["../image/gallery/g03_1.webp",720,960],["../image/gallery/g03_2.webp",720,960]]'><span class="pic"><img src="../image/gallery/g03_0_t.webp" alt="Adsorption Tower (A/C Tower) 340CMM" width="747" height="560" loading="lazy"><b>3 photos</b></span><span class="tx"><strong>Adsorption Tower (A/C Tower) 340CMM</strong><span>A/C Towers &amp; Scrubbers</span></span></a>
+            <a class="cat-card" href="#photo35" id="c-photo35" data-c="0" data-i='[["../image/gallery/g35_0.webp",1600,1200],["../image/gallery/g35_1.webp",1600,1200],["../image/gallery/g35_2.webp",1600,1200],["../image/gallery/g35_3.webp",1600,1200]]'><span class="pic"><img src="../image/gallery/g35_0_t.webp" alt="Low-Temperature Thermal Desorption System (KILN), Site Installation 01" width="747" height="560" loading="lazy"><b>4 photos</b></span><span class="tx"><strong>Low-Temperature Thermal Desorption System (KILN), Site Installation 01</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo5" id="c-photo5" data-c="0" data-i='[["../image/gallery/g05_0.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g05_0_t.webp" alt="Soil Washing System 10㎥/hr, Build &amp; Installation" width="747" height="560" loading="lazy"><b>1 photo</b></span><span class="tx"><strong>Soil Washing System 10㎥/hr, Build &amp; Installation</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo6" id="c-photo6" data-c="2" hidden data-i='[["../image/gallery/g06_0.webp",895,997]]'><span class="pic"><img src="../image/gallery/g06_0_t.webp" alt="Scrubber 450CMM + Cyclone 450CMM, Build &amp; Installation" width="747" height="560" loading="lazy"><b>1 photo</b></span><span class="tx"><strong>Scrubber 450CMM <br>+ Cyclone 450CMM, Build &amp; Installation</strong><span>A/C Towers &amp; Scrubbers</span></span></a>
+            <a class="cat-card" href="#photo7" id="c-photo7" data-c="1" hidden data-i='[["../image/gallery/g07_0.webp",1400,1050],["../image/gallery/g07_1.webp",1400,1050]]'><span class="pic"><img src="../image/gallery/g07_0_t.webp" alt="Ring Filter 500CMM × 2 + Touchscreen Inverter" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>Ring Filter 500CMM × 2 + Touchscreen Inverter</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo8" id="c-photo8" data-c="1" hidden data-i='[["../image/gallery/g08_0.webp",1400,1050],["../image/gallery/g08_1.webp",1400,1050],["../image/gallery/g08_2.webp",1050,1400]]'><span class="pic"><img src="../image/gallery/g08_0_t.webp" alt="Ring Filter 500CMM × 3 + Networked Inverter" width="747" height="560" loading="lazy"><b>3 photos</b></span><span class="tx"><strong>Ring Filter 500CMM × 3 + Networked Inverter</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo9" id="c-photo9" data-c="3" hidden data-i='[["../image/gallery/g09_0.webp",1400,1050],["../image/gallery/g09_1.webp",1400,1050]]'><span class="pic"><img src="../image/gallery/g09_0_t.webp" alt="Dryer, Painting Facility &amp; Dust Collector" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>Dryer, Painting Facility &amp; Dust Collector</strong><span>Water, Shot Room, Dryer &amp; Others</span></span></a>
+            <a class="cat-card" href="#photo10" id="c-photo10" data-c="1" hidden data-i='[["../image/gallery/g10_0.webp",540,960],["../image/gallery/g10_1.webp",540,960],["../image/gallery/g10_2.webp",960,540],["../image/gallery/g10_3.webp",960,540]]'><span class="pic"><img src="../image/gallery/g10_0_t.webp" alt="Bag Filter 140CMM, New Installation with Custom Hood" width="747" height="560" loading="lazy"><b>4 photos</b></span><span class="tx"><strong>Bag Filter 140CMM, New Installation with Custom Hood</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo11" id="c-photo11" data-c="2" hidden data-i='[["../image/gallery/g11_0.webp",1400,840],["../image/gallery/g11_1.webp",840,1400],["../image/gallery/g11_2.webp",1400,840],["../image/gallery/g11_3.webp",1400,840],["../image/gallery/g11_4.webp",1400,840]]'><span class="pic"><img src="../image/gallery/g11_0_t.webp" alt="A/C Tower &amp; Ring Filter 500CMM × 2, Connected to Building Hood" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>A/C Tower &amp; Ring Filter 500CMM × 2, Connected to Building Hood</strong><span>A/C Towers &amp; Scrubbers</span></span></a>
+            <a class="cat-card" href="#photo12" id="c-photo12" data-c="3" hidden data-i='[["../image/gallery/g12_0.webp",1280,960],["../image/gallery/g12_1.webp",960,1280]]'><span class="pic"><img src="../image/gallery/g12_0_t.webp" alt="Shot Room, Shot Machine &amp; Ring Filter 330CMM" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>Shot Room, Shot Machine &amp; Ring Filter 330CMM</strong><span>Water, Shot Room, Dryer &amp; Others</span></span></a>
+            <a class="cat-card" href="#photo13" id="c-photo13" data-c="1" hidden data-i='[["../image/gallery/g13_0.webp",1280,960],["../image/gallery/g13_1.webp",960,1280],["../image/gallery/g13_2.webp",1280,960],["../image/gallery/g13_3.webp",1280,960],["../image/gallery/g13_4.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g13_0_t.webp" alt="Bag Filter 200CMM (Shaking Type), Connected to Building Hood" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Bag Filter 200CMM (Shaking Type), Connected to Building Hood</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo32" id="c-photo32" data-c="0" data-i='[["../image/gallery/g32_0.webp",1280,960],["../image/gallery/g32_1.webp",1280,960],["../image/gallery/g32_2.webp",1280,960],["../image/gallery/g32_3.webp",1280,960],["../image/gallery/g32_4.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g32_0_t.webp" alt="Low-Temperature Thermal Desorption System (KILN), Site Installation 02" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Low-Temperature Thermal Desorption System (KILN), Site Installation 02</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo15" id="c-photo15" data-c="1" hidden data-i='[["../image/gallery/g15_0.webp",1280,960],["../image/gallery/g15_1.webp",960,1280],["../image/gallery/g15_2.webp",1280,960],["../image/gallery/g15_3.webp",1280,960],["../image/gallery/g15_4.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g15_0_t.webp" alt="Ring Filter 250CMM, Connected to Building Hood" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Ring Filter 250CMM, Connected to Building Hood</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo16" id="c-photo16" data-c="1" hidden data-i='[["../image/gallery/g16_0.webp",960,1280],["../image/gallery/g16_1.webp",960,1280],["../image/gallery/g16_2.webp",960,1280],["../image/gallery/g16_3.webp",1280,960],["../image/gallery/g16_4.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g16_0_t.webp" alt="Ring Filter 120CMM for Shot Machine · 400CMM for Building Hood" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Ring Filter 120CMM for Shot Machine · 400CMM for Building Hood</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo17" id="c-photo17" data-c="3" hidden data-i='[["../image/gallery/g17_0.webp",1400,1050],["../image/gallery/g17_1.webp",1400,840]]'><span class="pic"><img src="../image/gallery/g17_0_t.webp" alt="Warehouse (120㎡) Frame, Cladding &amp; Fence Work" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>Warehouse (120㎡) Frame, Cladding &amp; Fence Work</strong><span>Water, Shot Room, Dryer &amp; Others</span></span></a>
+            <a class="cat-card" href="#photo18" id="c-photo18" data-c="2" hidden data-i='[["../image/gallery/g18_0.webp",840,1400],["../image/gallery/g18_1.webp",840,1400],["../image/gallery/g18_2.webp",840,1400],["../image/gallery/g18_3.webp",1400,840],["../image/gallery/g18_4.webp",1400,840]]'><span class="pic"><img src="../image/gallery/g18_0_t.webp" alt="SUS304 Scrubbers 1000CMM · 800CMM, Connected to Building Hood" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>SUS304 Scrubbers 1000CMM · 800CMM, Connected to Building Hood</strong><span>A/C Towers &amp; Scrubbers</span></span></a>
+            <a class="cat-card" href="#photo19" id="c-photo19" data-c="2" hidden data-i='[["../image/gallery/g19_0.webp",840,1400],["../image/gallery/g19_1.webp",1400,840]]'><span class="pic"><img src="../image/gallery/g19_0_t.webp" alt="A/C Tower 300CMM, Connected to Building Hood" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>A/C Tower 300CMM, Connected to Building Hood</strong><span>A/C Towers &amp; Scrubbers</span></span></a>
+            <a class="cat-card" href="#photo20" id="c-photo20" data-c="1" hidden data-i='[["../image/gallery/g20_0.webp",960,1280],["../image/gallery/g20_1.webp",1280,960],["../image/gallery/g20_2.webp",960,1280],["../image/gallery/g20_3.webp",1280,960],["../image/gallery/g20_4.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g20_0_t.webp" alt="Ring Filter 200CMM · 400CMM, Connected to Building Hood" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Ring Filter 200CMM · 400CMM, Connected to Building Hood</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo21" id="c-photo21" data-c="1" hidden data-i='[["../image/gallery/g21_0.webp",960,1280]]'><span class="pic"><img src="../image/gallery/g21_0_t.webp" alt="Portable Ring Filter 60CMM" width="747" height="560" loading="lazy"><b>1 photo</b></span><span class="tx"><strong>Portable Ring Filter 60CMM</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo14" id="c-photo14" data-c="0" data-i='[["../image/gallery/g14_0.webp",1400,840],["../image/gallery/g14_1.webp",1400,840],["../image/gallery/g14_2.webp",1400,840]]'><span class="pic"><img src="../image/gallery/g14_0_t.webp" alt="Thermal Desorption Plant Relocation" width="747" height="560" loading="lazy"><b>3 photos</b></span><span class="tx"><strong>Thermal Desorption Plant Relocation</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo23" id="c-photo23" data-c="2" hidden data-i='[["../image/gallery/g23_0.webp",1280,960],["../image/gallery/g23_1.webp",1280,960],["../image/gallery/g23_2.webp",1280,960],["../image/gallery/g23_3.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g23_0_t.webp" alt="Activated Carbon Towers 200CMM × 2 (Local Exhaust)" width="747" height="560" loading="lazy"><b>4 photos</b></span><span class="tx"><strong>Activated Carbon Towers 200CMM × 2 (Local Exhaust)</strong><span>A/C Towers &amp; Scrubbers</span></span></a>
+            <a class="cat-card" href="#photo4" id="c-photo4" data-c="0" data-i='[["../image/gallery/g04_0.webp",1400,1050],["../image/gallery/g04_1.webp",1400,1050],["../image/gallery/g04_2.webp",1400,1050]]'><span class="pic"><img src="../image/gallery/g04_0_t.webp" alt="Thermal Desorption Downstream System, Build &amp; Installation" width="747" height="560" loading="lazy"><b>3 photos</b></span><span class="tx"><strong>Thermal Desorption Downstream System, Build &amp; Installation</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo25" id="c-photo25" data-c="1" hidden data-i='[["../image/gallery/g25_0.webp",1280,960],["../image/gallery/g25_1.webp",960,1280],["../image/gallery/g25_2.webp",960,1280],["../image/gallery/g25_3.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g25_0_t.webp" alt="Portable Ring Filter 80CMM × 5" width="747" height="560" loading="lazy"><b>4 photos</b></span><span class="tx"><strong>Portable Ring Filter 80CMM × 5</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo22" id="c-photo22" data-c="0" data-i='[["../image/gallery/g22_0.webp",1280,960],["../image/gallery/g22_1.webp",960,1280],["../image/gallery/g22_2.webp",960,1280]]'><span class="pic"><img src="../image/gallery/g22_0_t.webp" alt="Vibrating Screen" width="747" height="560" loading="lazy"><b>3 photos</b></span><span class="tx"><strong>Vibrating Screen</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo24" id="c-photo24" data-c="0" data-i='[["../image/gallery/g24_0.webp",1280,960],["../image/gallery/g24_1.webp",1280,960],["../image/gallery/g24_2.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g24_0_t.webp" alt="Soil Remediation Leaching &amp; Chemical Feed System, Hydrocyclone" width="747" height="560" loading="lazy"><b>3 photos</b></span><span class="tx"><strong>Soil Remediation Leaching &amp; Chemical Feed System, Hydrocyclone</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo28" id="c-photo28" data-c="3" hidden data-i='[["../image/gallery/g28_0.webp",1400,1050],["../image/gallery/g28_1.webp",1400,1050],["../image/gallery/g28_2.webp",1400,1050],["../image/gallery/g28_3.webp",1400,1050],["../image/gallery/g28_4.webp",1400,1050]]'><span class="pic"><img src="../image/gallery/g28_0_t.webp" alt="Wastewater Treatment Facility, Build &amp; Installation" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Wastewater Treatment Facility, Build &amp; Installation</strong><span>Water, Shot Room, Dryer &amp; Others</span></span></a>
+            <a class="cat-card" href="#photo29" id="c-photo29" data-c="3" hidden data-i='[["../image/gallery/g29_0.webp",1280,960],["../image/gallery/g29_1.webp",1280,960],["../image/gallery/g29_2.webp",1280,960],["../image/gallery/g29_3.webp",1280,960],["../image/gallery/g29_4.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g29_0_t.webp" alt="Incineration Exhaust System, Build &amp; Installation" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Incineration Exhaust System, Build &amp; Installation</strong><span>Water, Shot Room, Dryer &amp; Others</span></span></a>
+            <a class="cat-card" href="#photo30" id="c-photo30" data-c="1" hidden data-i='[["../image/gallery/g30_0.webp",1280,960],["../image/gallery/g30_1.webp",960,1280],["../image/gallery/g30_2.webp",960,1280],["../image/gallery/g30_3.webp",1280,960],["../image/gallery/g30_4.webp",960,1280]]'><span class="pic"><img src="../image/gallery/g30_0_t.webp" alt="Ring Filter 300CMM + Scrubber 300CMM" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Ring Filter 300CMM + Scrubber 300CMM</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo31" id="c-photo31" data-c="1" hidden data-i='[["../image/gallery/g31_0.webp",960,1280],["../image/gallery/g31_1.webp",960,1280],["../image/gallery/g31_2.webp",960,1280],["../image/gallery/g31_3.webp",1280,960],["../image/gallery/g31_4.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g31_0_t.webp" alt="Ring Filter 200CMM (Pre-Shipment Test Run)" width="747" height="560" loading="lazy"><b>5 photos</b></span><span class="tx"><strong>Ring Filter 200CMM (Pre-Shipment Test Run)</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo26" id="c-photo26" data-c="0" data-i='[["../image/gallery/g26_0.webp",1280,960],["../image/gallery/g26_1.webp",1280,960],["../image/gallery/g26_2.webp",1280,960],["../image/gallery/g26_3.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g26_0_t.webp" alt="Sorting Plant, Build &amp; Installation" width="747" height="560" loading="lazy"><b>4 photos</b></span><span class="tx"><strong>Sorting Plant, Build &amp; Installation</strong><span>Soil Remediation</span></span></a>
+            <a class="cat-card" href="#photo34" id="c-photo34" data-c="1" hidden data-i='[["../image/gallery/g34_0.webp",1400,1050],["../image/gallery/g34_1.webp",1050,1400]]'><span class="pic"><img src="../image/gallery/g34_0_t.webp" alt="Ring Filter 200CMM (Plasma Fume Collection)" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>Ring Filter 200CMM (Plasma Fume Collection)</strong><span>Dust Collectors</span></span></a>
+            <a class="cat-card" href="#photo27" id="c-photo27" data-c="0" data-i='[["../image/gallery/g27_0.webp",1280,960],["../image/gallery/g27_1.webp",1280,960]]'><span class="pic"><img src="../image/gallery/g27_0_t.webp" alt="Soil Sorter, Build &amp; Installation" width="747" height="560" loading="lazy"><b>2 photos</b></span><span class="tx"><strong>Soil Sorter, Build &amp; Installation</strong><span>Soil Remediation</span></span></a>
+        </div></div>
+        <div class="cat" id="filePanel" hidden>
+            <div class="file-grid" id="file-list">
                 <div class="loading">Loading files...</div>
             </div>
         </div>
-    </section>
+    </main>
+    <dialog id="viewer" class="cat-dialog" aria-labelledby="viewName"><div class="dh"><h3 id="viewName"></h3><button type="button" class="x" aria-label="Close"><i class="fas fa-times"></i></button></div><div class="st" id="viewStrip" tabindex="0"></div><div class="ft"><button type="button" class="x" id="viewPrev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button><span id="viewCount"></span><button type="button" class="x" id="viewNext" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button></div></dialog>
 
     <!-- Lightbox Modal for Image Preview -->
     <div class="lightbox" id="lightbox">
@@ -393,7 +410,7 @@
         const GOOGLE_API_KEY = 'AIzaSyA8H_OGcM0ol1aN9DXm3KH_uB1QY8Wl2OQ';
 
         let allFiles = [];
-        let currentCategory = 'Project Photos';
+        let currentCategory = 'all';
 
         /* Mobile Toggle */
         const mobileToggle = document.getElementById('mobileToggle');
@@ -499,11 +516,10 @@
                 }
             });
 
-            document.getElementById('count-all').textContent = `(${counts['all']})`;
-            document.getElementById('count-manual').textContent = `(${counts['Company Profile']})`;
-            document.getElementById('count-photos').textContent = `(${counts['Project Photos']})`;
-            document.getElementById('count-tech').textContent = `(${counts['Technical Docs']})`;
-            document.getElementById('count-catalog').textContent = `(${counts['Catalog']})`;
+            document.getElementById('count-all').textContent = `${counts['all']}`;
+            document.getElementById('count-manual').textContent = `${counts['Company Profile']}`;
+            document.getElementById('count-tech').textContent = `${counts['Technical Docs']}`;
+            document.getElementById('count-catalog').textContent = `${counts['Catalog']}`;
         }
 
         async function loadDriveFiles() {
@@ -595,8 +611,9 @@
         function filterFiles(category) {
             currentCategory = category;
 
-            document.querySelectorAll('.filter-tab').forEach(tab => { tab.classList.remove('active'); });
-            event.target.closest('.filter-tab').classList.add('active');
+            document.querySelectorAll('#fileTabs button').forEach(tab => {
+                tab.classList.toggle('on', tab.dataset.category === category);
+            });
 
             const filtered = category === 'all'
                 ? allFiles
@@ -622,7 +639,7 @@
             if (e.target.id === 'lightbox') { closeLightbox(); }
         });
 
-        document.querySelectorAll('.filter-tab').forEach(tab => {
+        document.querySelectorAll('#fileTabs button').forEach(tab => {
             tab.addEventListener('click', (e) => {
                 const category = tab.getAttribute('data-category');
                 filterFiles(category);
@@ -647,7 +664,7 @@
             const heroScroll = document.querySelector('.hero-scroll');
             if (!heroScroll) return;
 
-            const sections = Array.from(document.querySelectorAll('.section, .pr-center-hero, .footer'));
+            const sections = Array.from(document.querySelectorAll('.catalog, .pr-center-hero, .footer'));
             let lastScrollTime = 0;
 
             function isAtBottom() { return window.innerHeight + window.scrollY >= document.body.scrollHeight - 100; }
@@ -679,5 +696,6 @@
         })();
     </script>
 
+<script src="../js/catalog.js"></script>
 </body>
 </html>

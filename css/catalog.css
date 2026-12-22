@@ -1,6 +1,8 @@
 /* 제품소개·제품설치사진 공용 스타일 (products, gallery, index, pr-center) */
 .catalog{background:#EAEFF4;padding-bottom:20px}
 .catalog [hidden]{display:none!important}
+/* body가 overflow:hidden이면 메뉴의 sticky가 동작하지 않는다 */
+body:has(.catalog){overflow-x:clip}
 .cat-tabs{position:sticky;top:70px;z-index:50;background:#fff;border-bottom:1px solid #dde4ec;display:flex;gap:6px;justify-content:safe center;overflow-x:auto;padding:12px 20px}
 .cat-tabs>*{flex:none;border:0;background:#EEF2F6;color:var(--navy);font:700 1rem/1.4 'Noto Sans KR',sans-serif;padding:11px 20px;border-radius:50px;cursor:pointer;text-decoration:none;min-height:44px}
 .cat-tabs>.on{background:var(--navy);color:#fff}
@@ -64,11 +66,17 @@
 .home-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
 .home-photo{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:block;color:#fff;text-decoration:none;background:var(--navy)}
 .home-photo span{position:absolute;inset:auto 0 0;padding:44px 16px 14px;font-weight:700;line-height:1.4;word-break:keep-all;background:linear-gradient(transparent,rgba(15,27,51,.9))}
-/* PR Center 안내 배너 */
-.gal-banner{display:flex;background:var(--navy);color:#fff;text-decoration:none;border-radius:16px;overflow:hidden;margin:0 auto 40px;max-width:1000px}
-.gal-banner img{width:38%;height:auto;max-height:230px;object-fit:cover;flex:none}
-.gal-banner span{padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left}
-.gal-banner strong{font-size:1.4rem}.gal-banner em{font-style:normal;opacity:.9;line-height:1.6;word-break:keep-all}.gal-banner b{color:#8BD98F;margin-top:4px}
+/* PR Center: 윗줄 제품설치사진, 아랫줄 자료실 */
+.pr-tabs{position:sticky;top:70px;z-index:50;background:#fff;border-bottom:1px solid #dde4ec;padding:12px 20px}
+.pr-rows{width:fit-content;max-width:100%;margin:0 auto;display:grid;gap:8px}
+.pr-rows .cat-tabs{position:static;border:0;padding:0;background:none;justify-content:flex-start;align-items:center;min-width:0}
+.pr-rows .cat-tabs>.tl{background:none;padding:0;min-height:0;width:7.2em;cursor:default;font-size:.95rem;color:#55657A}
+#gallery{scroll-margin-top:70px}
+#filePanel .file-grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+#filePanel .file-grid>.loading,#filePanel .file-grid>.empty-state,#filePanel .file-grid>.error-state{grid-column:1/-1}
+#filePanel .file-card{border-radius:14px;border-color:#dfe6ee;box-shadow:none}
+#filePanel .file-preview{height:auto;aspect-ratio:4/3}
+#filePanel .file-category-badge{align-self:flex-start}
 @media(min-width:769px){#soil .cat-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.home-tile,.home-tile:nth-child(-n+2){grid-column:span 3;aspect-ratio:4/3}.home-tile:first-child{grid-column:1/-1;aspect-ratio:16/9}.home-gal{grid-template-columns:1fr 1fr}}
 @media(max-width:768px){
@@ -77,5 +85,6 @@
 .cat-dialog .db{padding:20px 16px}.cat-dialog .dg{padding:10px}.cat-dialog .dg svg{min-width:640px;max-height:none}
 .home-prod,.home-gal{gap:10px;margin-top:24px}.home-tile span{padding:50px 14px 12px}.home-tile strong{font-size:1.05rem}.home-tile em{font-size:.85rem}.home-tile:not(:first-child) em{display:none}
 .home-photo span{font-size:.85rem;padding:40px 10px 10px}
-.gal-banner img{width:34%}.gal-banner span{padding:16px}.gal-banner strong{font-size:1.1rem}.gal-banner em{font-size:.88rem}}
+.pr-tabs{top:60px;padding:10px 16px}.pr-rows .cat-tabs{scrollbar-width:none}.pr-rows .cat-tabs>*{padding:10px 16px;font-size:.95rem}.pr-rows .cat-tabs>.tl{width:auto;padding-right:6px;font-size:.88rem}#gallery{scroll-margin-top:60px}
+#filePanel .file-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}}
 @media(prefers-reduced-motion:reduce){.cat-card,.home-tile img,.home-photo img{transition:none}}
