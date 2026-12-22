@@ -716,12 +716,13 @@
 
         /* DETAIL GRIDS */
         .eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
-        .eco-card{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);transition:var(--transition);height:260px;}
+        .eco-card{display:grid;grid-template-columns:41fr 59fr;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);transition:var(--transition);height:260px;}
         .eco-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
         .eco-card-img{min-height:100%;background-size:cover;background-position:center;}
-        .eco-card-text{padding:28px 30px;display:flex;flex-direction:column;justify-content:center;}
+        .eco-card-text{container-type:inline-size;padding:28px 26px;display:flex;flex-direction:column;justify-content:center;}
         .eco-card-text h4{font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:14px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;}
-        .eco-card-text p{font-size:0.98rem;color:var(--text-gray);line-height:1.8;font-weight:400;word-break:keep-all;overflow-wrap:break-word;}
+        .eco-card-text p span{display:block;text-wrap:balance;}
+        .eco-card-text p{font-size:clamp(0.8rem,4.55cqi,1rem);color:var(--text-gray);line-height:1.8;font-weight:400;word-break:keep-all;overflow-wrap:break-word;}
 
         .air-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
         .air-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);transition:var(--transition);}
@@ -984,7 +985,7 @@
             .eco-card-img{height:180px;}
             .eco-card-text{padding:22px;}
             .eco-card-text h4{font-size:1.2rem;}
-            .eco-card-text p{font-size:0.94rem;line-height:1.75;}
+            .eco-card-text p{line-height:1.75;}
 
             /* License Items */
             .license-item{padding:16px;transition:var(--transition);}
@@ -1078,7 +1079,6 @@
 
             /* Eco Cards */
             .eco-card-text h4{font-size:1.19rem;}
-            .eco-card-text p{font-size:0.9rem;}
 
             /* Air Cards */
             .air-card-header h4{font-size:1rem;}
@@ -1436,10 +1436,10 @@
             <h2 class="section-title fade-in" style="text-align:center;">Eco-Plant Solution</h2>
             <p class="section-subtitle fade-in" style="text-align:center;">Sustainable Engineering for Resource Circulation</p>
             <div class="eco-grid">
-                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E1.webp');"></div><div class="eco-card-text"><h4>해양 준설토 정화 플랜트</h4><p>고염분 및 유기물 정밀 전처리 공정<br>대용량 연속 처리 시스템 구축 (10~100 ton/hr)<br>준설토의 친환경적 자원 순환 실현</p></div></div>
-                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E2.webp');"></div><div class="eco-card-text"><h4>자원순환플랜트</h4><p>폐자원 에너지화(WtE) 및 고효율 열회수 시스템<br>다단 배가스 처리 설비(Cyclone, Scrubber) 적용<br>대기오염물질(SOx, NOx, 먼지) 배출 제로화 달성</p></div></div>
-                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E3.webp');"></div><div class="eco-card-text"><h4>유기성 슬러지 건조·탄화 시스템</h4><p>자체 특허 기술 적용 (Patented Technology)<br>슬러지 부피 80% 획기적 감량 (Volume Reduction)<br>친환경 고형 연료화 (Bio-Solid Fuel)</p></div></div>
-                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E4.webp');"></div><div class="eco-card-text"><h4>오염 토양 정화·복원 시스템</h4><p>유류(TPH)·중금속 등 복합 오염 정밀 정화<br>고효율 입도 분리 및 세척 메커니즘 적용<br>정화 토양의 성토재 재활용 및 부지 가치 복원</p></div></div>
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E1.webp');"></div><div class="eco-card-text"><h4>해양 준설토 정화 플랜트</h4><p><span>고염분 및 유기물 정밀 전처리 공정</span><span>대용량 연속 처리 시스템 구축 (10~100 ton/hr)</span><span>준설토의 친환경적 자원 순환 실현</span></p></div></div>
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E2.webp');"></div><div class="eco-card-text"><h4>자원순환플랜트</h4><p><span>폐자원 에너지화(WtE) 및 고효율 열회수 시스템</span><span>다단 배가스 처리 설비(Cyclone, Scrubber) 적용</span><span>대기오염물질(SOx, NOx, 먼지) 배출 제로화 달성</span></p></div></div>
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E3.webp');"></div><div class="eco-card-text"><h4>유기성 슬러지 건조·탄화 시스템</h4><p><span>자체 특허 기술 적용 (Patented Technology)</span><span>슬러지 부피 80% 획기적 감량 (Volume Reduction)</span><span>친환경 고형 연료화 (Bio-Solid Fuel)</span></p></div></div>
+                <div class="eco-card fade-in"><div class="eco-card-img" style="background-image:url('image/E4.webp');"></div><div class="eco-card-text"><h4>오염 토양 정화·복원 시스템</h4><p><span>유류(TPH)·중금속 등 복합 오염 정밀 정화</span><span>고효율 입도 분리 및 세척 메커니즘 적용</span><span>정화 토양의 성토재 재활용 및 부지 가치 복원</span></p></div></div>
             </div>
         </div>
     </section>
