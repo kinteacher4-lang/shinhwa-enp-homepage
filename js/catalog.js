@@ -89,7 +89,13 @@
                 if (i) im.loading = 'lazy';
                 im.src = x[0];
                 im.alt = title + ' ' + (i + 1);
-                return im;
+                if (!x[3]) return im;
+                // 조감도처럼 실제 사진이 아닌 그림은 설명을 함께 보여 준다
+                var f = document.createElement('figure'), c = document.createElement('figcaption');
+                im.alt = title + ' ' + x[3];
+                c.textContent = x[3];
+                f.append(im, c);
+                return f;
             }));
             $('viewPrev').hidden = $('viewNext').hidden = total < 2;
             open(viewer);
