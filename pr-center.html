@@ -320,7 +320,7 @@
     <main class="catalog" id="gallery">
         <div class="pr-tabs"><div class="pr-rows">
             <div class="cat-tabs" id="galTabs" role="group" aria-label="제품설치사진"><span class="tl">제품설치사진</span><button type="button" data-c="0" class=on>토양정화 10</button><button type="button" data-c="1">집진기 13</button><button type="button" data-c="2">흡착탑·스크러버 7</button><button type="button" data-c="3">수처리·쇼트룸·건조로·기타 6</button><button type="button" data-c="all">전체 36</button></div>
-            <div class="cat-tabs" id="fileTabs" role="group" aria-label="자료실"><span class="tl">자료실</span><button type="button" data-category="카탈로그">카탈로그 <span id="count-catalog">3</span></button><button type="button" data-category="회사소개서">회사소개서 <span id="count-manual">1</span></button><button type="button" data-category="기술자료">기술자료 <span id="count-tech">1</span></button><button type="button" data-category="all">전체 <span id="count-all">9</span></button></div>
+            <div class="cat-tabs" id="fileTabs" role="group" aria-label="자료실"><span class="tl">자료실</span><button type="button" data-category="카탈로그">카탈로그 <span id="count-catalog">3</span></button><button type="button" data-category="회사소개서">회사소개서 <span id="count-manual">1</span></button><button type="button" data-category="기술자료">기술자료 <span id="count-tech">1</span></button><button type="button" data-category="all">전체 <span id="count-all">5</span></button></div>
         </div></div>
         <div class="cat" id="galPanel"><div class="cat-grid" id="galGrid">
             <a class="cat-card" href="#photo0" id="c-photo0" data-c="1" hidden data-i='[["image/gallery/g00_0.webp",720,960],["image/gallery/g00_1.webp",720,960]]'><span class="pic"><img src="image/gallery/g00_0_t.webp" alt="링필터 400CMM" width="747" height="560" loading="lazy"><b>사진 2장</b></span><span class="tx"><strong>링필터 400CMM</strong><span>집진기</span></span></a>
@@ -616,7 +616,7 @@
                         ...file,
                         category: detectCategory(file.name),
                         displayName: cleanFilename(file.name)
-                    }));
+                    })).filter(file => file.category !== '시공사진');
 
                     updateCategoryCounts(allFiles);
                     renderFiles(currentCategory === 'all' ? allFiles : allFiles.filter(file => file.category === currentCategory));
