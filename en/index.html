@@ -1154,6 +1154,7 @@
             .footer-bottom{font-size:0.8rem;padding-top:20px;}
         }
     </style>
+<link rel="stylesheet" href="../css/catalog.css">
 </head>
 <body>
 
@@ -1165,6 +1166,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#company">Company</a></li>
                 <li><a href="#business">Business</a></li>
+                <li><a href="products.html">Products</a></li>
                 <li><a href="technology.html">Technology</a></li>
                 <li><a href="pr-center.html">PR Center</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -1453,6 +1455,38 @@
         </div>
     </section>
 
+    <!-- PRODUCTS / INSTALLATION SUMMARY -->
+    <section class="section bg-lighter" id="products">
+        <div class="section-inner">
+            <h2 class="section-title fade-in" style="text-align:center;">Products</h2>
+            <p class="section-subtitle fade-in" style="text-align:center;">Designed for your site and built in our own factories</p>
+            <div class="home-prod">
+                <a class="home-tile fade-in" href="products.html#soil"><img src="../image/products/thermal21_t.webp" alt="" loading="lazy" width="747" height="560"><span><strong>Soil Remediation</strong><em>Washing, thermal desorption, indirect thermal desorption, extraction and sorting systems for polluted soil</em></span></a>
+                <a class="home-tile fade-in" href="products.html#air"><img src="../image/gallery/g07_0_t.webp" alt="" loading="lazy" width="747" height="560"><span><strong>Air Pollution Control</strong><em>Dust collection and purification systems for dust, fumes and odors</em></span></a>
+                <a class="home-tile fade-in" href="products.html#waste"><img src="../image/gallery/g28_0_t.webp" alt="" loading="lazy" width="747" height="560"><span><strong>Carbonization &amp; Water Treatment</strong><em>Sludge carbonization and wastewater treatment systems</em></span></a>
+                <a class="home-tile fade-in" href="products.html#surface"><img src="../image/gallery/g12_0_t.webp" alt="" loading="lazy" width="747" height="560"><span><strong>Surface &amp; Heat Treatment</strong><em>Shot blasting, painting, pickling, plating, coating and heat treatment systems</em></span></a>
+                <a class="home-tile fade-in" href="products.html#machine"><img src="../image/products/600_01_2_t.webp" alt="" loading="lazy" width="747" height="560"><span><strong>Industrial Machinery</strong><em>Conveyors, steel structures, storage tanks and pressure vessels</em></span></a>
+            </div>
+            <p class="home-more fade-in"><a href="products.html">View All Products <i class="fas fa-arrow-right"></i></a></p>
+        </div>
+    </section>
+
+    <section class="section bg-light" id="installations">
+        <div class="section-inner">
+            <h2 class="section-title fade-in" style="text-align:center;">Installation Gallery</h2>
+            <p class="section-subtitle fade-in" style="text-align:center;">Equipment we have built and installed on site</p>
+            <div class="home-gal">
+                <a class="home-photo fade-in" href="gallery.html#photo1"><img src="../image/gallery/g01_2_t.webp" alt="Soil Washing System 20㎥/hr, Build &amp; Installation" loading="lazy" width="747" height="560"><span>Soil Washing System 20㎥/hr, Build &amp; Installation</span></a>
+                <a class="home-photo fade-in" href="gallery.html#photo35"><img src="../image/gallery/g35_0_t.webp" alt="Low-Temperature Thermal Desorption System (KILN), Site Installation 01" loading="lazy" width="747" height="560"><span>Low-Temperature Thermal Desorption System (KILN), Site Installation 01</span></a>
+                <a class="home-photo fade-in" href="gallery.html#photo7"><img src="../image/gallery/g07_0_t.webp" alt="Ring Filter 500CMM × 2 + Touchscreen Inverter" loading="lazy" width="747" height="560"><span>Ring Filter 500CMM × 2 + Touchscreen Inverter</span></a>
+                <a class="home-photo fade-in" href="gallery.html#photo18"><img src="../image/gallery/g18_0_t.webp" alt="SUS304 Scrubbers 1000CMM · 800CMM, Connected to Building Hood" loading="lazy" width="747" height="560"><span>SUS304 Scrubbers 1000CMM · 800CMM, Connected to Building Hood</span></a>
+                <a class="home-photo fade-in" href="gallery.html#photo28"><img src="../image/gallery/g28_0_t.webp" alt="Wastewater Treatment Facility, Build &amp; Installation" loading="lazy" width="747" height="560"><span>Wastewater Treatment Facility, Build &amp; Installation</span></a>
+                <a class="home-photo fade-in" href="gallery.html#photo12"><img src="../image/gallery/g12_0_t.webp" alt="Shot Room, Shot Machine &amp; Ring Filter 330CMM" loading="lazy" width="747" height="560"><span>Shot Room, Shot Machine &amp; Ring Filter 330CMM</span></a>
+            </div>
+            <p class="home-more fade-in"><a href="gallery.html">View All Photos <i class="fas fa-arrow-right"></i></a></p>
+        </div>
+    </section>
+
     <section class="section bg-lighter" id="technology">
         <div class="section-inner">
             <h2 class="section-title fade-in" style="text-align:center;">Intellectual Property & Patents</h2>
@@ -1498,7 +1532,7 @@
                         <div class="value-card-overlay"></div>
                         <div class="value-card-content">
                             <h3>Trust</h3>
-                            <p>Trust proven by 18 years<br>of accident-free, flawless construction</p>
+                            <p>Trust proven by 19 years<br>of accident-free, flawless construction</p>
                         </div>
                     </div>
                 </div>
@@ -1696,6 +1730,7 @@
         }
         cacheSectionOffsets();
         window.addEventListener('resize', cacheSectionOffsets, { passive: true });
+        window.addEventListener('load', cacheSectionOffsets);
 
         let scrollTicking = false;
         function onScroll() {
