@@ -40,6 +40,7 @@
 .cat-dialog .svg{min-height:200px;overflow-x:auto}
 .cat-dialog .strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
 .cat-dialog .strip img{flex:none;height:min(420px,56vw);width:auto;max-width:100%;object-fit:cover;border-radius:10px;background:#eef2f6}
+.cat-dialog .strip img.dw{object-fit:contain;background:#fff;border:1px solid #dfe6ee}
 .cat-dialog .sc{overflow-x:auto}
 .cat-dialog table{border-collapse:collapse;width:100%;font-size:.95rem}
 .cat-dialog caption{text-align:left;color:#55657A;font-size:.9rem;padding-bottom:8px}
