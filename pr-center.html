@@ -589,17 +589,34 @@
             document.getElementById('count-catalog').textContent = `${counts['카탈로그']}`;
         }
 
-        /* Load files from Google Drive */
+        /* Built-in copy of the document list and covers (image/files), shown until Drive answers and kept if it does not */
+        const SAVED_FILES = [
+            {"mimeType": "application/pdf", "size": "6918691", "id": "1zcB_P2gwvXnE20KfJH4NrzDVl8yJDIa-", "name": "[회사소개서] 신화이엔피 회사소개서 2026.12.pdf", "createdTime": "2026-12-21T07:27:59.402Z"},
+            {"mimeType": "application/pdf", "size": "506517", "id": "1NXsv83SGmikYUrF8Z3Q2qUZErrYn1zb9", "name": "[카탈로그]토양정화시설_01.pdf", "createdTime": "2026-12-21T07:26:36.958Z"},
+            {"mimeType": "image/jpeg", "size": "350572", "id": "1153GGhgyY_oVytbRkK1oZW40rhXn0Fe_", "name": "[카탈로그] 링필터 제품소개서 01.jpg", "createdTime": "2026-12-21T06:08:15.478Z"},
+            {"mimeType": "application/pdf", "size": "248379", "id": "1s3EniIox3L1t-PTHv8gc_Exxb7YKVhuo", "name": "[기술자료] 국소배기 및 여과집진 설비 설계계산.pdf", "createdTime": "2026-12-21T06:08:15.335Z"},
+            {"mimeType": "image/jpeg", "size": "401766", "id": "1mWnASvVHkSrcsZvVg_elhKdi_VOli1lg", "name": "[카탈로그] 링필터 제품소개서 02.jpg", "createdTime": "2026-12-21T06:08:15.227Z"}
+        ];
+
+        function coverUrl(file, size) {
+            const saved = SAVED_FILES.find(f => f.id === file.id && f.size === file.size);
+            if (saved) return `image/files/${file.id}.webp`;
+            return file.thumbnailLink ? file.thumbnailLink.replace('=s220', size) : '';
+        }
+
+        function showFiles(files) {
+            allFiles = files.map(file => ({
+                ...file,
+                category: detectCategory(file.name),
+                displayName: cleanFilename(file.name)
+            })).filter(file => file.category !== '시공사진');
+            updateCategoryCounts(allFiles);
+            renderFiles(currentCategory === 'all' ? allFiles : allFiles.filter(file => file.category === currentCategory));
+        }
+
+        /* Load the latest list from Google Drive */
         async function loadDriveFiles() {
-            const container = document.getElementById('file-list');
-
-            // Check if API configuration is set
-            if (GOOGLE_DRIVE_FOLDER_ID === 'YOUR_FOLDER_ID' || GOOGLE_API_KEY === 'YOUR_API_KEY') {
-                container.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><div>자료실 설정이 필요합니다.<br>관리자에게 문의하세요.</div></div>';
-                return;
-            }
-
-            container.innerHTML = '<div class="loading">파일을 불러오는 중...</div>';
+            showFiles(SAVED_FILES);
 
             try {
                 const response = await fetch(
@@ -612,34 +629,12 @@
 
                 const data = await response.json();
 
-                if (data.files && data.files.length > 0) {
-                    // Process files and add category info
-                    allFiles = data.files.map(file => ({
-                        ...file,
-                        category: detectCategory(file.name),
-                        displayName: cleanFilename(file.name)
-                    })).filter(file => file.category !== '시공사진');
-
-                    updateCategoryCounts(allFiles);
-                    renderFiles(currentCategory === 'all' ? allFiles : allFiles.filter(file => file.category === currentCategory));
-                } else {
-                    container.innerHTML = '<div class="empty-state"><i class="fas fa-folder-open"></i><div>등록된 자료가 없습니다.</div></div>';
-                }
+                if (data.files && data.files.length > 0) showFiles(data.files);
             } catch (error) {
-                console.error('Error loading files:', error);
-                container.innerHTML = `
-                    <div class="error-state">
-                        <i class="fas fa-exclamation-circle"></i>
-                        <div>자료를 불러오는데 실패했습니다.<br>잠시 후 다시 시도해주세요.</div>
-                        <button class="retry-btn" onclick="loadDriveFiles()">
-                            <i class="fas fa-rotate-right"></i> 다시 시도
-                        </button>
-                    </div>
-                `;
+                console.warn('Drive list unavailable, showing the saved list:', error);
             }
         }
 
-        /* Render file cards */
         function renderFiles(files) {
             const container = document.getElementById('file-list');
 
@@ -654,12 +649,12 @@
                 const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
 
                 return `
-                    <div class="file-card fade-in" style="--i:${index}">
-                        <div class="file-preview" ${isImage ? `onclick="openLightbox('${file.thumbnailLink ? file.thumbnailLink.replace('=s220', '=s1920') : viewUrl}')"` : ''}>
+                    <div class="file-card">
+                        <div class="file-preview" ${isImage ? `onclick="openLightbox('${coverUrl(file, '=s1920') || viewUrl}')"` : ''}>
                             ${file.category === '회사소개서'
                                 ? `<img src="image/logo.png" alt="신화이엔피 로고" class="file-logo" loading="lazy">`
-                                : file.thumbnailLink
-                                ? `<img src="${file.thumbnailLink.replace('=s220', '=s400')}" alt="${file.displayName}"${isImage ? '' : ' class="file-cover"'} loading="lazy">`
+                                : coverUrl(file, '=s400')
+                                ? `<img src="${coverUrl(file, '=s400')}" alt="${file.displayName}"${isImage ? '' : ' class="file-cover"'} loading="lazy">`
                                 : `<div class="file-icon">${getFileIcon(file.mimeType)}</div>`
                             }
                         </div>
@@ -677,11 +672,6 @@
                     </div>
                 `;
             }).join('');
-
-            // Re-observe new elements for fade-in animation
-            container.querySelectorAll('.fade-in').forEach(el => {
-                observer.observe(el);
-            });
         }
 
         /* Filter files by category */
